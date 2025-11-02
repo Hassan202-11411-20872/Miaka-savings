@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mia J Savings - Uganda Shillings Savings Tracker</title>
+    <meta name="theme-color" content="#2563eb">
+    <meta name="description" content="Track your savings in Uganda Shillings">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAFaSURBVHgB7ZbBDcIwDEQfFZABmAEyATBBN0AnoBvQDegGdAPoBpAJgAmACYAJOgEwQfKQyJYTO3Fq9ZNeYsf2x3ZsO4QQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCiH/gC6O0KtF+9Y3uAAAAAElFTkSuQmCC">
+    <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAFaSURBVHgB7ZbBDcIwDEQfFZABmAEyATBBN0AnoBvQDegGdAPoBpAJgAmACYAJOgEwQfKQyJYTO3Fq9ZNeYsf2x3ZsO4QQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCiH/gC6O0KtF+9Y3uAAAAAElFTkSuQmCC">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #3b82f6;
+            --accent: #f59e0b;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --safe-area-inset-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            color: var(--dark);
+            min-height: 100vh;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        .app-container {
+            max-width: 100%;
+            margin: 0 auto;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: white;
+            padding: 15px 20px;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .subtitle {
+            font-size: 0.9rem;
+            color: var(--secondary);
+            margin-top: 4px;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 20px;
+            padding-bottom: calc(80px + var(--safe-area-inset-bottom));
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .card h2 {
+            color: var(--primary);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.2rem;
+        }
+
+        .total-savings {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--accent);
+            text-align: center;
+            margin: 16px 0;
+        }
+
+        .currency {
+            font-size: 1.2rem;
+            color: var(--dark);
+            margin-right: 4px;
+        }
+
+        .progress-container {
+            background: #e9ecef;
+            border-radius: 10px;
+            height: 16px;
+            margin: 16px 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 10px;
+            transition: width 1s ease-in-out;
+            position: relative;
+        }
+
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background-image: linear-gradient(-45deg, rgba(255,255,255,0.2) 25%, transparent 25%, transparent 50%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0.2) 75%, transparent 75%, transparent);
+            background-size: 16px 16px;
+            animation: move 1s linear infinite;
+        }
+
+        @keyframes move {
+            0% { background-position: 0 0; }
+            100% { background-position: 16px 0; }
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 0.9rem;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: var(--transition);
+            background: #f8fafc;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+            background: white;
+        }
+
+        .btn {
+            padding: 14px 20px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover, .btn-primary:active {
+            background: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover, .btn-success:active {
+            background: #0da271;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover, .btn-danger:active {
+            background: #dc2626;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover, .btn-outline:active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            display: flex;
+            padding: 12px 16px;
+            padding-bottom: calc(12px + var(--safe-area-inset-bottom));
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+        .nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 4px;
+            border: none;
+            background: transparent;
+            color: #64748b;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border-radius: 12px;
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+        }
+
+        .nav-item i {
+            font-size: 1.25rem;
+            margin-bottom: 4px;
+        }
+
+        .nav-item:active {
+            transform: scale(0.95);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .goals-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .goal-card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            border-left: 4px solid var(--accent);
+        }
+
+        .goal-card h3 {
+            color: var(--primary);
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .goal-amount {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--dark);
+            margin-bottom: 12px;
+        }
+
+        .goal-progress {
+            margin: 12px 0;
+        }
+
+        .goal-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .goal-actions .btn {
+            padding: 10px 12px;
+            font-size: 0.85rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--secondary);
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 16px;
+            color: #cbd5e1;
+        }
+
+        .empty-state h3 {
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+
+        .empty-state p {
+            color: #64748b;
+        }
+
+        .transaction-history {
+            max-height: 50vh;
+            overflow-y: auto;
+            margin-top: 16px;
+        }
+
+        .transaction-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+            border-bottom: 1px solid #f1f5f9;
+            transition: var(--transition);
+        }
+
+        .transaction-item:active {
+            background: #f8fafc;
+        }
+
+        .transaction-amount {
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .transaction-amount.positive {
+            color: var(--success);
+        }
+
+        .transaction-amount.negative {
+            color: var(--danger);
+        }
+
+        .period-summary {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .period-card {
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .period-card h4 {
+            color: var(--primary);
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .period-amount {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            padding: 16px 24px;
+            background: var(--success);
+            color: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            transition: transform 0.5s ease;
+            z-index: 10000;
+            max-width: 90%;
+            text-align: center;
+        }
+
+        .notification.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .notification.error {
+            background: var(--danger);
+        }
+
+        .fab {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            box-shadow: 0 4px 20px rgba(37, 99, 235, 0.3);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            z-index: 100;
+            transition: var(--transition);
+        }
+
+        .fab:active {
+            transform: scale(0.95);
+            box-shadow: 0 2px 10px rgba(37, 99, 235, 0.4);
+        }
+
+        /* Install Prompt */
+        .install-prompt {
+            position: fixed;
+            bottom: 80px;
+            left: 20px;
+            right: 20px;
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+            z-index: 10000;
+            display: none;
+            animation: slideUp 0.3s ease;
+        }
+
+        .install-prompt.show {
+            display: block;
+        }
+
+        .install-prompt-content {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .install-prompt-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .install-prompt-text h3 {
+            margin: 0 0 5px 0;
+            color: var(--dark);
+            font-size: 1.1rem;
+        }
+
+        .install-prompt-text p {
+            margin: 0;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        .install-prompt-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .install-prompt-actions .btn {
+            flex: 1;
+            padding: 12px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            width: 100%;
+            max-width: 400px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h2 {
+            color: var(--primary);
+            margin: 0;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #64748b;
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        @media (min-width: 768px) {
+            .app-container {
+                max-width: 400px;
+                margin: 0 auto;
+                box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+                min-height: 100vh;
+            }
+            
+            .main-content {
+                padding-bottom: 20px;
+            }
+            
+            .bottom-nav {
+                position: relative;
+                margin-top: auto;
+            }
+            
+            .fab {
+                bottom: 100px;
+            }
+            
+            .install-prompt {
+                max-width: 400px;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-piggy-bank"></i>
+                <div>
+                    <h1>Mia J Savings</h1>
+                    <p class="subtitle">Track savings in UGX</p>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Goals Tab -->
+            <div class="tab-content active" id="goals-tab">
+                <div class="dashboard">
+                    <div class="card">
+                        <h2><i class="fas fa-chart-line"></i> Savings Overview</h2>
+                        <div class="total-savings">
+                            <span class="currency">UGX</span>
+                            <span id="totalSavings">0</span>
+                        </div>
+                        <div class="progress-container">
+                            <div class="progress-bar" id="overallProgress" style="width: 0%"></div>
+                        </div>
+                        <p style="text-align: center; color: #64748b; font-size: 0.9rem;">Total progress across all goals</p>
+                    </div>
+                </div>
+
+                <h2 style="margin: 24px 0 16px; color: var(--primary);">
+                    <i class="fas fa-bullseye"></i> My Savings Goals
+                </h2>
+                <div class="goals-container" id="goalsContainer">
+                    <div class="empty-state" id="emptyState">
+                        <i class="fas fa-inbox"></i>
+                        <h3>No savings goals yet</h3>
+                        <p>Create your first savings goal to get started!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Save Tab -->
+            <div class="tab-content" id="quick-save-tab">
+                <div class="card">
+                    <h2><i class="fas fa-wallet"></i> Quick Save</h2>
+                    <p style="color: #64748b; margin-bottom: 20px;">Save money without setting a specific goal. Perfect for tracking daily savings!</p>
+                    
+                    <div class="form-group">
+                        <label for="quickSaveAmount">Amount to Save (UGX)</label>
+                        <input type="number" id="quickSaveAmount" min="1" placeholder="50000" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="quickSaveDescription">Description (Optional)</label>
+                        <input type="text" id="quickSaveDescription" placeholder="e.g., Daily savings, Extra income">
+                    </div>
+                    
+                    <button class="btn btn-success" id="quickSaveBtn">
+                        <i class="fas fa-save"></i> Save Now
+                    </button>
+                </div>
+
+                <div class="card" style="margin-top: 20px;">
+                    <h2><i class="fas fa-history"></i> Recent Transactions</h2>
+                    <div class="transaction-history" id="transactionHistory">
+                        <div class="empty-state" style="padding: 20px;">
+                            <i class="fas fa-receipt"></i>
+                            <h3>No transactions yet</h3>
+                            <p>Your transactions will appear here</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Summary Tab -->
+            <div class="tab-content" id="summary-tab">
+                <div class="card">
+                    <h2><i class="fas fa-chart-pie"></i> Savings Summary</h2>
+                    <p style="color: #64748b; margin-bottom: 16px;">View your savings organized by time periods</p>
+                    
+                    <div class="period-summary" id="periodSummary">
+                        <div class="empty-state" style="padding: 20px; grid-column: 1 / -1;">
+                            <i class="fas fa-chart-bar"></i>
+                            <h3>No savings data yet</h3>
+                            <p>Start saving to see your progress here</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top: 20px;">
+                    <h2><i class="fas fa-cog"></i> Data Management</h2>
+                    <div style="margin-top: 16px;">
+                        <button class="btn btn-outline" id="exportData">
+                            <i class="fas fa-download"></i> Export Data
+                        </button>
+                    </div>
+                    <div style="margin-top: 12px;">
+                        <button class="btn btn-outline" id="importData">
+                            <i class="fas fa-upload"></i> Import Data
+                        </button>
+                    </div>
+                    <div style="margin-top: 12px;">
+                        <button class="btn btn-danger" id="clearData">
+                            <i class="fas fa-trash"></i> Clear All Data
+                        </button>
+                    </div>
+                    <div style="margin-top: 12px;">
+                        <button class="btn btn-outline" id="installApp">
+                            <i class="fas fa-download"></i> Install App
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Floating Action Button for adding goals -->
+        <button class="fab" id="addGoalFab">
+            <i class="fas fa-plus"></i>
+        </button>
+
+        <!-- Install Prompt -->
+        <div class="install-prompt" id="installPrompt">
+            <div class="install-prompt-content">
+                <div class="install-prompt-icon">
+                    <i class="fas fa-piggy-bank"></i>
+                </div>
+                <div class="install-prompt-text">
+                    <h3>Install Mia J Savings</h3>
+                    <p>Install the app for a better experience</p>
+                </div>
+            </div>
+            <div class="install-prompt-actions">
+                <button class="btn btn-outline" id="installLater">
+                    Later
+                </button>
+                <button class="btn btn-primary" id="installNow">
+                    Install
+                </button>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" data-tab="goals">
+                <i class="fas fa-bullseye"></i>
+                <span>Goals</span>
+            </button>
+            <button class="nav-item" data-tab="quick-save">
+                <i class="fas fa-wallet"></i>
+                <span>Quick Save</span>
+            </button>
+            <button class="nav-item" data-tab="summary">
+                <i class="fas fa-chart-pie"></i>
+                <span>Summary</span>
+            </button>
+        </nav>
+
+        <!-- Add Goal Modal -->
+        <div class="modal-overlay" id="addGoalModal">
+            <div class="modal">
+                <div class="modal-header">
+                    <h2><i class="fas fa-plus-circle"></i> Add New Goal</h2>
+                    <button class="close-modal" id="closeModal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <form id="goalForm">
+                    <div class="form-group">
+                        <label for="goalName">Goal Name</label>
+                        <input type="text" id="goalName" placeholder="e.g., New Car, Vacation, Emergency Fund" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="targetAmount">Target Amount (UGX)</label>
+                        <input type="number" id="targetAmount" min="1" placeholder="1000000" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="deadline">Deadline (Optional)</label>
+                        <input type="date" id="deadline">
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Create Savings Goal
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Import Data Modal -->
+        <div class="modal-overlay" id="importModal">
+            <div class="modal">
+                <div class="modal-header">
+                    <h2><i class="fas fa-upload"></i> Import Data</h2>
+                    <button class="close-modal" id="closeImportModal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="form-group">
+                    <label for="importFile">Select JSON file to import</label>
+                    <input type="file" id="importFile" accept=".json" style="padding: 12px; border: 2px dashed #e2e8f0; background: #f8fafc;">
+                </div>
+                <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 16px;">
+                    Select a previously exported JSON file to restore your data.
+                </p>
+                <button class="btn btn-primary" id="confirmImport">
+                    <i class="fas fa-file-import"></i> Import Data
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification" id="notification"></div>
+
+    <script>
+        // Data storage using localStorage
+        const STORAGE_KEYS = {
+            GOALS: 'miaj_savings_goals',
+            TRANSACTIONS: 'miaj_savings_transactions',
+            INSTALL_PROMPT: 'miaj_install_prompt_shown'
+        };
+
+        // Initialize data - completely empty
+        let savingsGoals = JSON.parse(localStorage.getItem(STORAGE_KEYS.GOALS)) || [];
+        let transactions = JSON.parse(localStorage.getItem(STORAGE_KEYS.TRANSACTIONS)) || [];
+
+        // DOM Elements
+        const goalForm = document.getElementById('goalForm');
+        const goalsContainer = document.getElementById('goalsContainer');
+        const emptyState = document.getElementById('emptyState');
+        const totalSavingsEl = document.getElementById('totalSavings');
+        const overallProgressEl = document.getElementById('overallProgress');
+        const transactionHistoryEl = document.getElementById('transactionHistory');
+        const notificationEl = document.getElementById('notification');
+        const quickSaveBtn = document.getElementById('quickSaveBtn');
+        const periodSummaryEl = document.getElementById('periodSummary');
+        const navItems = document.querySelectorAll('.nav-item');
+        const tabContents = document.querySelectorAll('.tab-content');
+        const addGoalFab = document.getElementById('addGoalFab');
+        const addGoalModal = document.getElementById('addGoalModal');
+        const closeModal = document.getElementById('closeModal');
+        const exportDataBtn = document.getElementById('exportData');
+        const importDataBtn = document.getElementById('importData');
+        const importModal = document.getElementById('importModal');
+        const closeImportModal = document.getElementById('closeImportModal');
+        const importFile = document.getElementById('importFile');
+        const confirmImport = document.getElementById('confirmImport');
+        const clearDataBtn = document.getElementById('clearData');
+        const installAppBtn = document.getElementById('installApp');
+        const installPrompt = document.getElementById('installPrompt');
+        const installNowBtn = document.getElementById('installNow');
+        const installLaterBtn = document.getElementById('installLater');
+
+        // PWA variables
+        let deferredPrompt;
+        let installPromptShown = localStorage.getItem(STORAGE_KEYS.INSTALL_PROMPT) === 'true';
+
+        // Format currency for Uganda Shillings
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('en-UG', {
+                minimumFractionDigits: 0
+            }).format(amount);
+        }
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            renderGoals();
+            updateDashboard();
+            renderTransactions();
+            updatePeriodSummary();
+            
+            // Set up tab switching
+            navItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    const tabId = item.getAttribute('data-tab');
+                    
+                    // Update active nav item
+                    navItems.forEach(nav => nav.classList.remove('active'));
+                    item.classList.add('active');
+                    
+                    // Show corresponding content
+                    tabContents.forEach(content => {
+                        content.classList.remove('active');
+                        if (content.id === `${tabId}-tab`) {
+                            content.classList.add('active');
+                        }
+                    });
+                });
+            });
+
+            // Modal handling
+            addGoalFab.addEventListener('click', () => {
+                addGoalModal.classList.add('active');
+            });
+
+            closeModal.addEventListener('click', () => {
+                addGoalModal.classList.remove('active');
+            });
+
+            importDataBtn.addEventListener('click', () => {
+                importModal.classList.add('active');
+            });
+
+            closeImportModal.addEventListener('click', () => {
+                importModal.classList.remove('active');
+            });
+
+            // Data management
+            exportDataBtn.addEventListener('click', exportData);
+            confirmImport.addEventListener('click', importData);
+            clearDataBtn.addEventListener('click', clearAllData);
+            installAppBtn.addEventListener('click', showInstallPrompt);
+            installNowBtn.addEventListener('click', installApp);
+            installLaterBtn.addEventListener('click', hideInstallPrompt);
+
+            // Close modals when clicking outside
+            document.addEventListener('click', (e) => {
+                if (e.target === addGoalModal) {
+                    addGoalModal.classList.remove('active');
+                }
+                if (e.target === importModal) {
+                    importModal.classList.remove('active');
+                }
+            });
+
+            // Initialize PWA
+            initializePWA();
+        });
+
+        // PWA Initialization
+        function initializePWA() {
+            // Listen for beforeinstallprompt event
+            window.addEventListener('beforeinstallprompt', (e) => {
+                // Prevent the mini-infobar from appearing on mobile
+                e.preventDefault();
+                // Stash the event so it can be triggered later
+                deferredPrompt = e;
+                
+                // Show install prompt after a short delay if not shown before
+                if (!installPromptShown) {
+                    setTimeout(() => {
+                        showInstallPrompt();
+                    }, 3000);
+                }
+            });
+
+            // Listen for app installed event
+            window.addEventListener('appinstalled', () => {
+                console.log('Mia J Savings was installed');
+                deferredPrompt = null;
+                hideInstallPrompt();
+                showNotification('App installed successfully!', 'success');
+            });
+
+            // Check if app is already installed
+            if (window.matchMedia('(display-mode: standalone)').matches) {
+                console.log('Running in standalone mode');
+            }
+        }
+
+        // Show install prompt
+        function showInstallPrompt() {
+            if (deferredPrompt && !installPromptShown) {
+                installPrompt.classList.add('show');
+                installPromptShown = true;
+                localStorage.setItem(STORAGE_KEYS.INSTALL_PROMPT, 'true');
+            } else if (!deferredPrompt) {
+                showNotification('Installation not available in this browser', 'error');
+            }
+        }
+
+        // Hide install prompt
+        function hideInstallPrompt() {
+            installPrompt.classList.remove('show');
+        }
+
+        // Install app
+        function installApp() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then((choiceResult) => {
+                    if (choiceResult.outcome === 'accepted') {
+                        console.log('User accepted the install prompt');
+                    } else {
+                        console.log('User dismissed the install prompt');
+                    }
+                    deferredPrompt = null;
+                });
+            }
+            hideInstallPrompt();
+        }
+
+        // Add new goal
+        goalForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const goalName = document.getElementById('goalName').value;
+            const targetAmount = parseInt(document.getElementById('targetAmount').value);
+            const deadline = document.getElementById('deadline').value;
+            
+            const newGoal = {
+                id: Date.now().toString(),
+                name: goalName,
+                targetAmount: targetAmount,
+                currentAmount: 0,
+                deadline: deadline || null,
+                createdAt: new Date().toISOString()
+            };
+            
+            savingsGoals.push(newGoal);
+            saveData();
+            renderGoals();
+            updateDashboard();
+            showNotification('Savings goal created successfully!', 'success');
+            
+            // Reset form and close modal
+            goalForm.reset();
+            addGoalModal.classList.remove('active');
+        });
+
+        // Quick save without a goal
+        quickSaveBtn.addEventListener('click', function() {
+            const amount = parseInt(document.getElementById('quickSaveAmount').value);
+            const description = document.getElementById('quickSaveDescription').value || 'Quick Save';
+            
+            if (isNaN(amount) || amount <= 0) {
+                showNotification('Please enter a valid amount', 'error');
+                return;
+            }
+            
+            // Add transaction
+            transactions.unshift({
+                id: Date.now().toString(),
+                goalId: null,
+                goalName: description,
+                amount: amount,
+                type: 'deposit',
+                date: new Date().toISOString()
+            });
+            
+            saveData();
+            updateDashboard();
+            renderTransactions();
+            updatePeriodSummary();
+            showNotification(`Successfully saved UGX ${formatCurrency(amount)}`, 'success');
+            
+            // Reset form
+            document.getElementById('quickSaveAmount').value = '';
+            document.getElementById('quickSaveDescription').value = '';
+        });
+
+        // Add money to a goal
+        function addMoney(goalId) {
+            const amount = parseInt(prompt('How much would you like to add? (UGX)'));
+            
+            if (isNaN(amount) || amount <= 0) {
+                showNotification('Please enter a valid amount', 'error');
+                return;
+            }
+            
+            const goal = savingsGoals.find(g => g.id === goalId);
+            if (goal) {
+                goal.currentAmount += amount;
+                
+                // Add transaction
+                transactions.unshift({
+                    id: Date.now().toString(),
+                    goalId: goalId,
+                    goalName: goal.name,
+                    amount: amount,
+                    type: 'deposit',
+                    date: new Date().toISOString()
+                });
+                
+                saveData();
+                renderGoals();
+                updateDashboard();
+                renderTransactions();
+                updatePeriodSummary();
+                showNotification(`Successfully added UGX ${formatCurrency(amount)} to ${goal.name}`, 'success');
+            }
+        }
+
+        // Withdraw money from a goal
+        function withdrawMoney(goalId) {
+            const goal = savingsGoals.find(g => g.id === goalId);
+            if (!goal) return;
+            
+            const amount = parseInt(prompt(`How much would you like to withdraw? (Available: UGX ${formatCurrency(goal.currentAmount)})`));
+            
+            if (isNaN(amount) || amount <= 0) {
+                showNotification('Please enter a valid amount', 'error');
+                return;
+            }
+            
+            if (amount > goal.currentAmount) {
+                showNotification('Insufficient funds for this withdrawal', 'error');
+                return;
+            }
+            
+            goal.currentAmount -= amount;
+            
+            // Add transaction
+            transactions.unshift({
+                id: Date.now().toString(),
+                goalId: goalId,
+                goalName: goal.name,
+                amount: amount,
+                type: 'withdrawal',
+                date: new Date().toISOString()
+            });
+            
+            saveData();
+            renderGoals();
+            updateDashboard();
+            renderTransactions();
+            updatePeriodSummary();
+            showNotification(`Successfully withdrew UGX ${formatCurrency(amount)} from ${goal.name}`, 'success');
+        }
+
+        // Delete a goal
+        function deleteGoal(goalId) {
+            if (confirm('Are you sure you want to delete this savings goal? This action cannot be undone.')) {
+                savingsGoals = savingsGoals.filter(g => g.id !== goalId);
+                saveData();
+                renderGoals();
+                updateDashboard();
+                showNotification('Savings goal deleted', 'success');
+            }
+        }
+
+        // Render all goals
+        function renderGoals() {
+            if (savingsGoals.length === 0) {
+                emptyState.style.display = 'block';
+                goalsContainer.innerHTML = '';
+                goalsContainer.appendChild(emptyState);
+                return;
+            }
+            
+            emptyState.style.display = 'none';
+            goalsContainer.innerHTML = '';
+            
+            savingsGoals.forEach(goal => {
+                const progress = (goal.currentAmount / goal.targetAmount) * 100;
+                const progressPercent = Math.min(progress, 100);
+                
+                const goalCard = document.createElement('div');
+                goalCard.className = 'goal-card';
+                goalCard.innerHTML = `
+                    <h3>${goal.name}</h3>
+                    <div class="goal-amount">UGX ${formatCurrency(goal.currentAmount)} / UGX ${formatCurrency(goal.targetAmount)}</div>
+                    <div class="goal-progress">
+                        <div class="progress-container">
+                            <div class="progress-bar" style="width: ${progressPercent}%"></div>
+                        </div>
+                        <div style="text-align: right; font-size: 0.8rem; margin-top: 4px; color: #64748b;">
+                            ${progressPercent.toFixed(1)}% Complete
+                        </div>
+                    </div>
+                    ${goal.deadline ? `<p style="font-size: 0.85rem; color: #64748b;"><i class="far fa-calendar-alt"></i> Deadline: ${new Date(goal.deadline).toLocaleDateString()}</p>` : ''}
+                    <div class="goal-actions">
+                        <button class="btn btn-success" onclick="addMoney('${goal.id}')">
+                            <i class="fas fa-plus"></i> Add
+                        </button>
+                        <button class="btn btn-outline" onclick="withdrawMoney('${goal.id}')">
+                            <i class="fas fa-minus"></i> Withdraw
+                        </button>
+                        <button class="btn btn-danger" onclick="deleteGoal('${goal.id}')">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                
+                goalsContainer.appendChild(goalCard);
+            });
+        }
+
+        // Update dashboard totals
+        function updateDashboard() {
+            const totalSaved = savingsGoals.reduce((sum, goal) => sum + goal.currentAmount, 0);
+            const totalTarget = savingsGoals.reduce((sum, goal) => sum + goal.targetAmount, 0);
+            const overallProgress = totalTarget > 0 ? (totalSaved / totalTarget) * 100 : 0;
+            
+            totalSavingsEl.textContent = formatCurrency(totalSaved);
+            overallProgressEl.style.width = `${overallProgress}%`;
+        }
+
+        // Render transaction history
+        function renderTransactions() {
+            if (transactions.length === 0) {
+                transactionHistoryEl.innerHTML = `
+                    <div class="empty-state" style="padding: 20px;">
+                        <i class="fas fa-receipt"></i>
+                        <h3>No transactions yet</h3>
+                        <p>Your transactions will appear here</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            transactionHistoryEl.innerHTML = '';
+            
+            transactions.forEach(transaction => {
+                const transactionItem = document.createElement('div');
+                transactionItem.className = 'transaction-item';
+                
+                const date = new Date(transaction.date);
+                const formattedDate = date.toLocaleDateString() + ' ' + date.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+                
+                transactionItem.innerHTML = `
+                    <div style="flex: 1;">
+                        <strong style="display: block; margin-bottom: 4px;">${transaction.goalName}</strong>
+                        <div style="font-size: 0.8rem; color: #64748b;">${formattedDate}</div>
+                    </div>
+                    <div class="transaction-amount ${transaction.type === 'deposit' ? 'positive' : 'negative'}">
+                        ${transaction.type === 'deposit' ? '+' : '-'}UGX ${formatCurrency(transaction.amount)}
+                    </div>
+                `;
+                
+                transactionHistoryEl.appendChild(transactionItem);
+            });
+        }
+
+        // Update period summary
+        function updatePeriodSummary() {
+            const now = new Date();
+            const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            const weekStart = new Date(today);
+            weekStart.setDate(today.getDate() - today.getDay()); // Start of week (Sunday)
+            
+            const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
+            const yearStart = new Date(now.getFullYear(), 0, 1);
+            
+            let todayTotal = 0;
+            let weekTotal = 0;
+            let monthTotal = 0;
+            let yearTotal = 0;
+            
+            transactions.forEach(transaction => {
+                if (transaction.type === 'deposit') {
+                    const transactionDate = new Date(transaction.date);
+                    
+                    if (transactionDate >= today) {
+                        todayTotal += transaction.amount;
+                    }
+                    
+                    if (transactionDate >= weekStart) {
+                        weekTotal += transaction.amount;
+                    }
+                    
+                    if (transactionDate >= monthStart) {
+                        monthTotal += transaction.amount;
+                    }
+                    
+                    if (transactionDate >= yearStart) {
+                        yearTotal += transaction.amount;
+                    }
+                }
+            });
+            
+            // Only show period cards if there's data
+            if (todayTotal === 0 && weekTotal === 0 && monthTotal === 0 && yearTotal === 0) {
+                periodSummaryEl.innerHTML = `
+                    <div class="empty-state" style="padding: 20px; grid-column: 1 / -1;">
+                        <i class="fas fa-chart-bar"></i>
+                        <h3>No savings data yet</h3>
+                        <p>Start saving to see your progress here</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            periodSummaryEl.innerHTML = `
+                <div class="period-card">
+                    <h4>Today</h4>
+                    <div class="period-amount">UGX ${formatCurrency(todayTotal)}</div>
+                </div>
+                <div class="period-card">
+                    <h4>This Week</h4>
+                    <div class="period-amount">UGX ${formatCurrency(weekTotal)}</div>
+                </div>
+                <div class="period-card">
+                    <h4>This Month</h4>
+                    <div class="period-amount">UGX ${formatCurrency(monthTotal)}</div>
+                </div>
+                <div class="period-card">
+                    <h4>This Year</h4>
+                    <div class="period-amount">UGX ${formatCurrency(yearTotal)}</div>
+                </div>
+            `;
+        }
+
+        // Export data with better formatting
+        function exportData() {
+            const data = {
+                exportDate: new Date().toISOString(),
+                appVersion: "1.0",
+                totalGoals: savingsGoals.length,
+                totalTransactions: transactions.length,
+                totalSavings: savingsGoals.reduce((sum, goal) => sum + goal.currentAmount, 0),
+                goals: savingsGoals,
+                transactions: transactions.sort((a, b) => new Date(b.date) - new Date(a.date)) // Sort by date descending
+            };
+            
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(data, null, 2));
+            const downloadAnchorNode = document.createElement('a');
+            downloadAnchorNode.setAttribute("href", dataStr);
+            downloadAnchorNode.setAttribute("download", `miaj-savings-${new Date().toISOString().split('T')[0]}.json`);
+            document.body.appendChild(downloadAnchorNode);
+            downloadAnchorNode.click();
+            downloadAnchorNode.remove();
+            
+            showNotification('Data exported successfully!', 'success');
+        }
+
+        // Import data
+        function importData() {
+            const file = importFile.files[0];
+            if (!file) {
+                showNotification('Please select a file to import', 'error');
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const importedData = JSON.parse(e.target.result);
+                    
+                    // Validate the imported data structure
+                    if (!importedData.goals || !importedData.transactions) {
+                        throw new Error('Invalid file format');
+                    }
+                    
+                    if (confirm('This will replace all your current data. Are you sure?')) {
+                        savingsGoals = importedData.goals;
+                        transactions = importedData.transactions;
+                        saveData();
+                        renderGoals();
+                        updateDashboard();
+                        renderTransactions();
+                        updatePeriodSummary();
+                        importModal.classList.remove('active');
+                        showNotification('Data imported successfully!', 'success');
+                    }
+                } catch (error) {
+                    showNotification('Error importing file. Please check the file format.', 'error');
+                    console.error('Import error:', error);
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        // Clear all data
+        function clearAllData() {
+            if (confirm('Are you sure you want to clear all data? This action cannot be undone.')) {
+                savingsGoals = [];
+                transactions = [];
+                saveData();
+                renderGoals();
+                updateDashboard();
+                renderTransactions();
+                updatePeriodSummary();
+                showNotification('All data cleared', 'success');
+            }
+        }
+
+        // Show notification
+        function showNotification(message, type = 'success') {
+            notificationEl.textContent = message;
+            notificationEl.className = `notification ${type === 'error' ? 'error' : ''}`;
+            notificationEl.classList.add('show');
+            
+            setTimeout(() => {
+                notificationEl.classList.remove('show');
+            }, 3000);
+        }
+
+        // Save data to localStorage
+        function saveData() {
+            localStorage.setItem(STORAGE_KEYS.GOALS, JSON.stringify(savingsGoals));
+            localStorage.setItem(STORAGE_KEYS.TRANSACTIONS, JSON.stringify(transactions));
+        }
+    </script>
+</body>
+</html>
