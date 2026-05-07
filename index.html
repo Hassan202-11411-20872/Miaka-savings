@@ -1,1408 +1,841 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mia J Savings - Uganda Shillings Savings Tracker</title>
-    <meta name="theme-color" content="#2563eb">
-    <meta name="description" content="Track your savings in Uganda Shillings">
-    <link rel="manifest" href="manifest.json">
-    <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAFaSURBVHgB7ZbBDcIwDEQfFZABmAEyATBBN0AnoBvQDegGdAPoBpAJgAmACYAJOgEwQfKQyJYTO3Fq9ZNeYsf2x3ZsO4QQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCiH/gC6O0KtF+9Y3uAAAAAElFTkSuQmCC">
-    <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAFaSURBVHgB7ZbBDcIwDEQfFZABmAEyATBBN0AnoBvQDegGdAPoBpAJgAmACYAJOgEwQfKQyJYTO3Fq9ZNeYsf2x3ZsO4QQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCiH/gC6O0KtF+9Y3uAAAAAElFTkSuQmCC">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root {
-            --primary: #2563eb;
-            --secondary: #3b82f6;
-            --accent: #f59e0b;
-            --light: #f8fafc;
-            --dark: #1e293b;
-            --success: #10b981;
-            --warning: #f59e0b;
-            --danger: #ef4444;
-            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            --transition: all 0.3s ease;
-            --safe-area-inset-bottom: env(safe-area-inset-bottom, 0px);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        body {
-            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
-            color: var(--dark);
-            min-height: 100vh;
-            padding: 0;
-            overflow-x: hidden;
-        }
-
-        .app-container {
-            max-width: 100%;
-            margin: 0 auto;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        header {
-            background: white;
-            padding: 15px 20px;
-            box-shadow: var(--shadow);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            backdrop-filter: blur(10px);
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .logo i {
-            font-size: 2rem;
-            color: var(--primary);
-        }
-
-        h1 {
-            font-size: 1.5rem;
-            color: var(--primary);
-            font-weight: 700;
-        }
-
-        .subtitle {
-            font-size: 0.9rem;
-            color: var(--secondary);
-            margin-top: 4px;
-        }
-
-        .main-content {
-            flex: 1;
-            padding: 20px;
-            padding-bottom: calc(80px + var(--safe-area-inset-bottom));
-        }
-
-        .dashboard {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 16px;
-            margin-bottom: 24px;
-        }
-
-        .card {
-            background: white;
-            border-radius: 16px;
-            padding: 20px;
-            box-shadow: var(--shadow);
-            transition: var(--transition);
-        }
-
-        .card h2 {
-            color: var(--primary);
-            margin-bottom: 16px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 1.2rem;
-        }
-
-        .total-savings {
-            font-size: 2rem;
-            font-weight: bold;
-            color: var(--accent);
-            text-align: center;
-            margin: 16px 0;
-        }
-
-        .currency {
-            font-size: 1.2rem;
-            color: var(--dark);
-            margin-right: 4px;
-        }
-
-        .progress-container {
-            background: #e9ecef;
-            border-radius: 10px;
-            height: 16px;
-            margin: 16px 0;
-            overflow: hidden;
-        }
-
-        .progress-bar {
-            height: 100%;
-            background: linear-gradient(90deg, var(--primary), var(--accent));
-            border-radius: 10px;
-            transition: width 1s ease-in-out;
-            position: relative;
-        }
-
-        .progress-bar::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            bottom: 0;
-            right: 0;
-            background-image: linear-gradient(-45deg, rgba(255,255,255,0.2) 25%, transparent 25%, transparent 50%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0.2) 75%, transparent 75%, transparent);
-            background-size: 16px 16px;
-            animation: move 1s linear infinite;
-        }
-
-        @keyframes move {
-            0% { background-position: 0 0; }
-            100% { background-position: 16px 0; }
-        }
-
-        .form-group {
-            margin-bottom: 16px;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 6px;
-            font-weight: 600;
-            color: var(--dark);
-            font-size: 0.9rem;
-        }
-
-        input, select {
-            width: 100%;
-            padding: 14px 16px;
-            border: 1px solid #e2e8f0;
-            border-radius: 12px;
-            font-size: 1rem;
-            transition: var(--transition);
-            background: #f8fafc;
-        }
-
-        input:focus, select:focus {
-            outline: none;
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
-            background: white;
-        }
-
-        .btn {
-            padding: 14px 20px;
-            border: none;
-            border-radius: 12px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: var(--transition);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            width: 100%;
-            font-size: 1rem;
-        }
-
-        .btn-primary {
-            background: var(--primary);
-            color: white;
-        }
-
-        .btn-primary:hover, .btn-primary:active {
-            background: var(--secondary);
-            transform: translateY(-2px);
-        }
-
-        .btn-success {
-            background: var(--success);
-            color: white;
-        }
-
-        .btn-success:hover, .btn-success:active {
-            background: #0da271;
-            transform: translateY(-2px);
-        }
-
-        .btn-danger {
-            background: var(--danger);
-            color: white;
-        }
-
-        .btn-danger:hover, .btn-danger:active {
-            background: #dc2626;
-            transform: translateY(-2px);
-        }
-
-        .btn-outline {
-            background: transparent;
-            border: 2px solid var(--primary);
-            color: var(--primary);
-        }
-
-        .btn-outline:hover, .btn-outline:active {
-            background: var(--primary);
-            color: white;
-        }
-
-        .bottom-nav {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: white;
-            display: flex;
-            padding: 12px 16px;
-            padding-bottom: calc(12px + var(--safe-area-inset-bottom));
-            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
-            z-index: 1000;
-        }
-
-        .nav-item {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 8px 4px;
-            border: none;
-            background: transparent;
-            color: #64748b;
-            font-size: 0.75rem;
-            cursor: pointer;
-            transition: var(--transition);
-            border-radius: 12px;
-        }
-
-        .nav-item.active {
-            color: var(--primary);
-        }
-
-        .nav-item i {
-            font-size: 1.25rem;
-            margin-bottom: 4px;
-        }
-
-        .nav-item:active {
-            transform: scale(0.95);
-        }
-
-        .tab-content {
-            display: none;
-            animation: fadeIn 0.3s ease;
-        }
-
-        .tab-content.active {
-            display: block;
-        }
-
-        .goals-container {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 16px;
-            margin-bottom: 24px;
-        }
-
-        .goal-card {
-            background: white;
-            border-radius: 16px;
-            padding: 20px;
-            box-shadow: var(--shadow);
-            transition: var(--transition);
-            position: relative;
-            overflow: hidden;
-            border-left: 4px solid var(--accent);
-        }
-
-        .goal-card h3 {
-            color: var(--primary);
-            margin-bottom: 8px;
-            font-size: 1.1rem;
-        }
-
-        .goal-amount {
-            font-size: 1.3rem;
-            font-weight: bold;
-            color: var(--dark);
-            margin-bottom: 12px;
-        }
-
-        .goal-progress {
-            margin: 12px 0;
-        }
-
-        .goal-actions {
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
-            gap: 8px;
-            margin-top: 12px;
-        }
-
-        .goal-actions .btn {
-            padding: 10px 12px;
-            font-size: 0.85rem;
-        }
-
-        .empty-state {
-            text-align: center;
-            padding: 40px 20px;
-            color: var(--secondary);
-        }
-
-        .empty-state i {
-            font-size: 3rem;
-            margin-bottom: 16px;
-            color: #cbd5e1;
-        }
-
-        .empty-state h3 {
-            margin-bottom: 8px;
-            color: var(--dark);
-        }
-
-        .empty-state p {
-            color: #64748b;
-        }
-
-        .transaction-history {
-            max-height: 50vh;
-            overflow-y: auto;
-            margin-top: 16px;
-        }
-
-        .transaction-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 16px;
-            border-bottom: 1px solid #f1f5f9;
-            transition: var(--transition);
-        }
-
-        .transaction-item:active {
-            background: #f8fafc;
-        }
-
-        .transaction-amount {
-            font-weight: bold;
-            font-size: 1.1rem;
-        }
-
-        .transaction-amount.positive {
-            color: var(--success);
-        }
-
-        .transaction-amount.negative {
-            color: var(--danger);
-        }
-
-        .period-summary {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-            margin-top: 16px;
-        }
-
-        .period-card {
-            background: white;
-            border-radius: 12px;
-            padding: 16px;
-            box-shadow: var(--shadow);
-            text-align: center;
-        }
-
-        .period-card h4 {
-            color: var(--primary);
-            margin-bottom: 8px;
-            font-size: 0.9rem;
-        }
-
-        .period-amount {
-            font-size: 1.3rem;
-            font-weight: bold;
-            color: var(--accent);
-        }
-
-        .notification {
-            position: fixed;
-            top: 20px;
-            left: 50%;
-            transform: translateX(-50%) translateY(-100px);
-            padding: 16px 24px;
-            background: var(--success);
-            color: white;
-            border-radius: 12px;
-            box-shadow: var(--shadow);
-            transition: transform 0.5s ease;
-            z-index: 10000;
-            max-width: 90%;
-            text-align: center;
-        }
-
-        .notification.show {
-            transform: translateX(-50%) translateY(0);
-        }
-
-        .notification.error {
-            background: var(--danger);
-        }
-
-        .fab {
-            position: fixed;
-            bottom: 80px;
-            right: 20px;
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            background: var(--primary);
-            color: white;
-            border: none;
-            box-shadow: 0 4px 20px rgba(37, 99, 235, 0.3);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            z-index: 100;
-            transition: var(--transition);
-        }
-
-        .fab:active {
-            transform: scale(0.95);
-            box-shadow: 0 2px 10px rgba(37, 99, 235, 0.4);
-        }
-
-        /* Install Prompt */
-        .install-prompt {
-            position: fixed;
-            bottom: 80px;
-            left: 20px;
-            right: 20px;
-            background: white;
-            border-radius: 16px;
-            padding: 20px;
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
-            z-index: 10000;
-            display: none;
-            animation: slideUp 0.3s ease;
-        }
-
-        .install-prompt.show {
-            display: block;
-        }
-
-        .install-prompt-content {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            margin-bottom: 15px;
-        }
-
-        .install-prompt-icon {
-            width: 50px;
-            height: 50px;
-            background: var(--primary);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 1.5rem;
-        }
-
-        .install-prompt-text h3 {
-            margin: 0 0 5px 0;
-            color: var(--dark);
-            font-size: 1.1rem;
-        }
-
-        .install-prompt-text p {
-            margin: 0;
-            color: #64748b;
-            font-size: 0.9rem;
-        }
-
-        .install-prompt-actions {
-            display: flex;
-            gap: 10px;
-        }
-
-        .install-prompt-actions .btn {
-            flex: 1;
-            padding: 12px;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @keyframes slideUp {
-            from { transform: translateY(100px); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
-        }
-
-        /* Modal Styles */
-        .modal-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.5);
-            display: none;
-            justify-content: center;
-            align-items: center;
-            z-index: 2000;
-            padding: 20px;
-        }
-
-        .modal-overlay.active {
-            display: flex;
-        }
-
-        .modal {
-            background: white;
-            border-radius: 16px;
-            padding: 20px;
-            width: 100%;
-            max-width: 400px;
-            max-height: 90vh;
-            overflow-y: auto;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-        }
-
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-        }
-
-        .modal-header h2 {
-            color: var(--primary);
-            margin: 0;
-        }
-
-        .close-modal {
-            background: none;
-            border: none;
-            font-size: 1.5rem;
-            color: #64748b;
-            cursor: pointer;
-            padding: 4px;
-        }
-
-        @media (min-width: 768px) {
-            .app-container {
-                max-width: 400px;
-                margin: 0 auto;
-                box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
-                min-height: 100vh;
-            }
-            
-            .main-content {
-                padding-bottom: 20px;
-            }
-            
-            .bottom-nav {
-                position: relative;
-                margin-top: auto;
-            }
-            
-            .fab {
-                bottom: 100px;
-            }
-            
-            .install-prompt {
-                max-width: 400px;
-                left: 50%;
-                transform: translateX(-50%);
-            }
-        }
-    </style>
+<title>VillaHearts - Muslim-Friendly Uganda Safaris & Tours</title>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="description" content="Your trusted Muslim-friendly tour guide in Uganda. We specialize in gorilla trekking, wildlife safaris, cultural tours, and halal-friendly travel experiences.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://villahearts.netlify.app/">
+<meta property="og:title" content="VillaHearts - Muslim-Friendly Uganda Safaris & Tours">
+<meta property="og:description" content="Your trusted Muslim-friendly tour guide in Uganda. We specialize in gorilla trekking, wildlife safaris, cultural tours, and halal-friendly travel experiences.">
+<meta property="og:image" content="https://villahearts.netlify.app/images/logo.png">
+
+<!-- Twitter -->
+<meta property="twitter:card" content="summary_large_image">
+<meta property="twitter:url" content="https://villahearts.netlify.app/">
+<meta property="twitter:title" content="VillaHearts - Muslim-Friendly Uganda Safaris & Tours">
+<meta property="twitter:description" content="Your trusted Muslim-friendly tour guide in Uganda. We specialize in gorilla trekking, wildlife safaris, cultural tours, and halal-friendly travel experiences.">
+<meta property="twitter:image" content="https://villahearts.netlify.app/images/logo.png">
+
+<!-- Favicon -->
+<link rel="apple-touch-icon" sizes="180x180" href="images/favicon_io/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon_io/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="images/favicon_io/favicon-16x16.png">
+<link rel="manifest" href="images/favicon_io/site.webmanifest">
+<link rel="shortcut icon" href="images/favicon_io/favicon.ico">
+<link rel="stylesheet" type="text/css" href="styles/bootstrap4/bootstrap.min.css">
+<link href="plugins/font-awesome-4.7.0/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+<link rel="stylesheet" type="text/css" href="plugins/OwlCarousel2-2.2.1/owl.carousel.css">
+<link rel="stylesheet" type="text/css" href="plugins/OwlCarousel2-2.2.1/owl.theme.default.css">
+<link rel="stylesheet" type="text/css" href="plugins/OwlCarousel2-2.2.1/animate.css">
+<link href="plugins/magnific-popup/magnific-popup.css" rel="stylesheet" type="text/css">
+<link rel="stylesheet" type="text/css" href="styles/main_styles.css">
+<link rel="stylesheet" type="text/css" href="styles/responsive.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TravelAgency",
+  "name": "VillaHearts Tours & Travel",
+  "description": "Your trusted Muslim-friendly tour guide in Uganda. We specialize in gorilla trekking, wildlife safaris, cultural tours, and halal-friendly travel experiences.",
+  "telephone": "+256762819603",
+  "email": "shaluwahnanteza@gmail.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Gadafi Road",
+    "addressLocality": "Kampala",
+    "addressCountry": "UG"
+  },
+  "url": "https://villahearts.netlify.app/",
+  "image": "https://villahearts.netlify.app/images/logo.png",
+  "priceRange": "$$ - $$$$",
+  "makesOffer": [
+    {
+      "@type": "Offer",
+      "name": "Gorilla Trekking",
+      "description": "Guided gorilla trekking tours in Bwindi Impenetrable National Park."
+    },
+    {
+      "@type": "Offer",
+      "name": "Wildlife Safari",
+      "description": "Wildlife safaris in Uganda's top national parks like Murchison Falls and Queen Elizabeth."
+    },
+    {
+      "@type": "Offer",
+      "name": "Halal-Friendly Tours",
+      "description": "Customized safari packages for Muslim travelers with halal meals and prayer accommodations."
+    }
+  ]
+}
+</script>
 </head>
 <body>
-    <div class="app-container">
-        <header>
-            <div class="logo">
-                <i class="fas fa-piggy-bank"></i>
-                <div>
-                    <h1>Mia J Savings</h1>
-                    <p class="subtitle">Track savings in UGX</p>
-                </div>
-            </div>
-        </header>
 
-        <main class="main-content">
-            <!-- Goals Tab -->
-            <div class="tab-content active" id="goals-tab">
-                <div class="dashboard">
-                    <div class="card">
-                        <h2><i class="fas fa-chart-line"></i> Savings Overview</h2>
-                        <div class="total-savings">
-                            <span class="currency">UGX</span>
-                            <span id="totalSavings">0</span>
-                        </div>
-                        <div class="progress-container">
-                            <div class="progress-bar" id="overallProgress" style="width: 0%"></div>
-                        </div>
-                        <p style="text-align: center; color: #64748b; font-size: 0.9rem;">Total progress across all goals</p>
-                    </div>
-                </div>
+<div class="super_container">
+	
+	<!-- Header -->
 
-                <h2 style="margin: 24px 0 16px; color: var(--primary);">
-                    <i class="fas fa-bullseye"></i> My Savings Goals
-                </h2>
-                <div class="goals-container" id="goalsContainer">
-                    <div class="empty-state" id="emptyState">
-                        <i class="fas fa-inbox"></i>
-                        <h3>No savings goals yet</h3>
-                        <p>Create your first savings goal to get started!</p>
-                    </div>
-                </div>
-            </div>
+	<header class="header">
+		<div class="container">
+			<div class="row">
+				<div class="col">
+					<div class="header_container d-flex flex-row align-items-center justify-content-start">
 
-            <!-- Quick Save Tab -->
-            <div class="tab-content" id="quick-save-tab">
-                <div class="card">
-                    <h2><i class="fas fa-wallet"></i> Quick Save</h2>
-                    <p style="color: #64748b; margin-bottom: 20px;">Save money without setting a specific goal. Perfect for tracking daily savings!</p>
-                    
-                    <div class="form-group">
-                        <label for="quickSaveAmount">Amount to Save (UGX)</label>
-                        <input type="number" id="quickSaveAmount" min="1" placeholder="50000" required>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="quickSaveDescription">Description (Optional)</label>
-                        <input type="text" id="quickSaveDescription" placeholder="e.g., Daily savings, Extra income">
-                    </div>
-                    
-                    <button class="btn btn-success" id="quickSaveBtn">
-                        <i class="fas fa-save"></i> Save Now
-                    </button>
-                </div>
+						<!-- Logo -->
+						<div class="logo_container">
+							<a href="index.html" style="text-decoration: none; color: inherit;">
+								<div class="logo">
+									<div class="logo image"><img src="images/logod.png" width="150" alt="VillaHearts Tours & Travel"></div>
+								</div>
+							</a>
+						</div>
 
-                <div class="card" style="margin-top: 20px;">
-                    <h2><i class="fas fa-history"></i> Recent Transactions</h2>
-                    <div class="transaction-history" id="transactionHistory">
-                        <div class="empty-state" style="padding: 20px;">
-                            <i class="fas fa-receipt"></i>
-                            <h3>No transactions yet</h3>
-                            <p>Your transactions will appear here</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+						<!-- Main Navigation -->
+						<nav class="main_nav ml-auto">
+							<ul class="main_nav_list">
+								<li class="main_nav_item active"><a href="#">Home</a></li>
+								<li class="main_nav_item"><a href="about.html">About us</a></li>
+								<li class="main_nav_item"><a href="offers.html">Offers</a></li>
+								<li class="main_nav_item"><a href="news.html">News</a></li>
+								<li class="main_nav_item"><a href="booking.html">Book Now</a></li>
+								<li class="main_nav_item"><a href="contact.html">Contact</a></li>
+							</ul>
+						</nav>
 
-            <!-- Summary Tab -->
-            <div class="tab-content" id="summary-tab">
-                <div class="card">
-                    <h2><i class="fas fa-chart-pie"></i> Savings Summary</h2>
-                    <p style="color: #64748b; margin-bottom: 16px;">View your savings organized by time periods</p>
-                    
-                    <div class="period-summary" id="periodSummary">
-                        <div class="empty-state" style="padding: 20px; grid-column: 1 / -1;">
-                            <i class="fas fa-chart-bar"></i>
-                            <h3>No savings data yet</h3>
-                            <p>Start saving to see your progress here</p>
-                        </div>
-                    </div>
-                </div>
+						<!-- Search -->
+						<div class="search">
+							<form action="search.html" method="GET" class="search_form">
+								<input type="search" name="query" class="search_input ctrl_class" required="required" placeholder="Keyword">
+								<button type="submit" class="search_button ml-auto ctrl_class"><img src="images/search.png" alt=""></button>
+							</form>
+						</div>
 
-                <div class="card" style="margin-top: 20px;">
-                    <h2><i class="fas fa-cog"></i> Data Management</h2>
-                    <div style="margin-top: 16px;">
-                        <button class="btn btn-outline" id="exportData">
-                            <i class="fas fa-download"></i> Export Data
-                        </button>
-                    </div>
-                    <div style="margin-top: 12px;">
-                        <button class="btn btn-outline" id="importData">
-                            <i class="fas fa-upload"></i> Import Data
-                        </button>
-                    </div>
-                    <div style="margin-top: 12px;">
-                        <button class="btn btn-danger" id="clearData">
-                            <i class="fas fa-trash"></i> Clear All Data
-                        </button>
-                    </div>
-                    <div style="margin-top: 12px;">
-                        <button class="btn btn-outline" id="installApp">
-                            <i class="fas fa-download"></i> Install App
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </main>
+						<!-- Hamburger -->
+						<div class="hamburger ml-auto"><i class="fa fa-bars" aria-hidden="true"></i></div>
 
-        <!-- Floating Action Button for adding goals -->
-        <button class="fab" id="addGoalFab">
-            <i class="fas fa-plus"></i>
-        </button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</header>
 
-        <!-- Install Prompt -->
-        <div class="install-prompt" id="installPrompt">
-            <div class="install-prompt-content">
-                <div class="install-prompt-icon">
-                    <i class="fas fa-piggy-bank"></i>
-                </div>
-                <div class="install-prompt-text">
-                    <h3>Install Mia J Savings</h3>
-                    <p>Install the app for a better experience</p>
-                </div>
-            </div>
-            <div class="install-prompt-actions">
-                <button class="btn btn-outline" id="installLater">
-                    Later
-                </button>
-                <button class="btn btn-primary" id="installNow">
-                    Install
-                </button>
-            </div>
-        </div>
+	<!-- Menu -->
 
-        <!-- Bottom Navigation -->
-        <nav class="bottom-nav">
-            <button class="nav-item active" data-tab="goals">
-                <i class="fas fa-bullseye"></i>
-                <span>Goals</span>
-            </button>
-            <button class="nav-item" data-tab="quick-save">
-                <i class="fas fa-wallet"></i>
-                <span>Quick Save</span>
-            </button>
-            <button class="nav-item" data-tab="summary">
-                <i class="fas fa-chart-pie"></i>
-                <span>Summary</span>
-            </button>
-        </nav>
+	<div class="menu_container menu_mm">
 
-        <!-- Add Goal Modal -->
-        <div class="modal-overlay" id="addGoalModal">
-            <div class="modal">
-                <div class="modal-header">
-                    <h2><i class="fas fa-plus-circle"></i> Add New Goal</h2>
-                    <button class="close-modal" id="closeModal">
-                        <i class="fas fa-times"></i>
-                    </button>
-                </div>
-                
-                <form id="goalForm">
-                    <div class="form-group">
-                        <label for="goalName">Goal Name</label>
-                        <input type="text" id="goalName" placeholder="e.g., New Car, Vacation, Emergency Fund" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="targetAmount">Target Amount (UGX)</label>
-                        <input type="number" id="targetAmount" min="1" placeholder="1000000" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="deadline">Deadline (Optional)</label>
-                        <input type="date" id="deadline">
-                    </div>
-                    <button type="submit" class="btn btn-primary">
-                        <i class="fas fa-plus"></i> Create Savings Goal
-                    </button>
-                </form>
-            </div>
-        </div>
+		<!-- Menu Close Button -->
+		<div class="menu_close_container">
+			<div class="menu_close"></div>
+		</div>
 
-        <!-- Import Data Modal -->
-        <div class="modal-overlay" id="importModal">
-            <div class="modal">
-                <div class="modal-header">
-                    <h2><i class="fas fa-upload"></i> Import Data</h2>
-                    <button class="close-modal" id="closeImportModal">
-                        <i class="fas fa-times"></i>
-                    </button>
-                </div>
-                
-                <div class="form-group">
-                    <label for="importFile">Select JSON file to import</label>
-                    <input type="file" id="importFile" accept=".json" style="padding: 12px; border: 2px dashed #e2e8f0; background: #f8fafc;">
-                </div>
-                <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 16px;">
-                    Select a previously exported JSON file to restore your data.
-                </p>
-                <button class="btn btn-primary" id="confirmImport">
-                    <i class="fas fa-file-import"></i> Import Data
-                </button>
-            </div>
-        </div>
-    </div>
+		<!-- Menu Items -->
+		<div class="menu_inner menu_mm">
+			<div class="menu menu_mm">
+				<div class="menu_search_form_container">
+					<form action="#" id="menu_search_form">
+						<input type="search" class="menu_search_input menu_mm">
+						<button id="menu_search_submit" class="menu_search_submit" type="submit"><img src="images/search_2.png" alt=""></button>
+					</form>
+				</div>
+				<ul class="menu_list menu_mm">
+					<li class="menu_item menu_mm"><a href="#">Home</a></li>
+					<li class="menu_item menu_mm"><a href="about.html">About us</a></li>
+					<li class="menu_item menu_mm"><a href="offers.html">Offers</a></li>
+					<li class="menu_item menu_mm"><a href="news.html">News</a></li>
+					<li class="menu_item menu_mm"><a href="booking.html">Book Now</a></li>
+					<li class="menu_item menu_mm"><a href="contact.html">Contact</a></li>
+				</ul>
 
-    <div class="notification" id="notification"></div>
+				<!-- Menu Social -->
+				
+				<div class="menu_social_container menu_mm">
+					<ul class="menu_social menu_mm">
+						<li class="menu_social_item menu_mm"><a href="https://www.tiktok.com/@villahearts2?_r=1&_t=ZM-91OSoAnLlNM" target="_blank"><i class="fa fa-music" aria-hidden="true"></i></a></li>
+						<li class="menu_social_item menu_mm"><a href="https://www.facebook.com/people/Villahearts-tours-and-travel/61584216891741/" target="_blank"><i class="fa fa-facebook" aria-hidden="true"></i></a></li>
+						<li class="menu_social_item menu_mm"><a href="https://www.instagram.com/villahearts_tours_and_travel_/" target="_blank"><i class="fa fa-instagram" aria-hidden="true"></i></a></li>
+						<li class="menu_social_item menu_mm"><a href="https://www.youtube.com/@NantezaShaluwah-n9u" target="_blank"><i class="fa fa-youtube" aria-hidden="true"></i></a></li>
+					</ul>
+				</div>
 
-    <script>
-        // Data storage using localStorage
-        const STORAGE_KEYS = {
-            GOALS: 'miaj_savings_goals',
-            TRANSACTIONS: 'miaj_savings_transactions',
-            INSTALL_PROMPT: 'miaj_install_prompt_shown'
-        };
+				<div class="menu_copyright menu_mm">VillaHearts Tours & Travel. All rights reserved</div>
+			</div>
 
-        // Initialize data - completely empty
-        let savingsGoals = JSON.parse(localStorage.getItem(STORAGE_KEYS.GOALS)) || [];
-        let transactions = JSON.parse(localStorage.getItem(STORAGE_KEYS.TRANSACTIONS)) || [];
+		</div>
 
-        // DOM Elements
-        const goalForm = document.getElementById('goalForm');
-        const goalsContainer = document.getElementById('goalsContainer');
-        const emptyState = document.getElementById('emptyState');
-        const totalSavingsEl = document.getElementById('totalSavings');
-        const overallProgressEl = document.getElementById('overallProgress');
-        const transactionHistoryEl = document.getElementById('transactionHistory');
-        const notificationEl = document.getElementById('notification');
-        const quickSaveBtn = document.getElementById('quickSaveBtn');
-        const periodSummaryEl = document.getElementById('periodSummary');
-        const navItems = document.querySelectorAll('.nav-item');
-        const tabContents = document.querySelectorAll('.tab-content');
-        const addGoalFab = document.getElementById('addGoalFab');
-        const addGoalModal = document.getElementById('addGoalModal');
-        const closeModal = document.getElementById('closeModal');
-        const exportDataBtn = document.getElementById('exportData');
-        const importDataBtn = document.getElementById('importData');
-        const importModal = document.getElementById('importModal');
-        const closeImportModal = document.getElementById('closeImportModal');
-        const importFile = document.getElementById('importFile');
-        const confirmImport = document.getElementById('confirmImport');
-        const clearDataBtn = document.getElementById('clearData');
-        const installAppBtn = document.getElementById('installApp');
-        const installPrompt = document.getElementById('installPrompt');
-        const installNowBtn = document.getElementById('installNow');
-        const installLaterBtn = document.getElementById('installLater');
+	</div>
+	
+	<!-- Home -->
 
-        // PWA variables
-        let deferredPrompt;
-        let installPromptShown = localStorage.getItem(STORAGE_KEYS.INSTALL_PROMPT) === 'true';
+	<div class="home">
+		<div class="home_background" style="background-image:url(images/home.jpg)"></div>
+		<div class="home_content">
+				<div class="home_text_large">Discover</div>
+				<div class="home_text_small">The Pearl of Africa</div>
+			</div>
+		</div>
+	</div>
 
-        // Format currency for Uganda Shillings
-        function formatCurrency(amount) {
-            return new Intl.NumberFormat('en-UG', {
-                minimumFractionDigits: 0
-            }).format(amount);
-        }
+	<!-- Find Form -->
 
-        // Initialize the app
-        document.addEventListener('DOMContentLoaded', function() {
-            renderGoals();
-            updateDashboard();
-            renderTransactions();
-            updatePeriodSummary();
-            
-            // Set up tab switching
-            navItems.forEach(item => {
-                item.addEventListener('click', () => {
-                    const tabId = item.getAttribute('data-tab');
-                    
-                    // Update active nav item
-                    navItems.forEach(nav => nav.classList.remove('active'));
-                    item.classList.add('active');
-                    
-                    // Show corresponding content
-                    tabContents.forEach(content => {
-                        content.classList.remove('active');
-                        if (content.id === `${tabId}-tab`) {
-                            content.classList.add('active');
-                        }
-                    });
-                });
-            });
+	<div class="find">
+		<!-- Image by https://unsplash.com/@garciasaldana_ -->
+		<div class="find_background parallax-window" data-parallax="scroll" data-image-src="images/find.jpg" data-speed="0.8"></div>
+		<div class="container">
+			<div class="row">
+				<div class="col-12">
+					<h2 class="find_title text-center">Find Your Perfect Uganda Safari</h2>
+				</div>
+				<div class="col-12">
+					<div class="find_form_container">
+						<form action="#" id="tour-filter-form" class="find_form d-flex flex-md-row flex-column align-items-md-center align-items-start justify-content-md-between justify-content-start flex-wrap">
+							<div class="find_item">
+								<div>Select Tour:</div>
+																<select id="destination" class="dropdown_item_select find_input">
+									<option value="">All Tours</option>
+								</select>
+							</div>
+							<div class="find_item">
+								<div>Tour type:</div>
+								<select name="tour-type" id="tour-type" class="dropdown_item_select find_input">
+									<option value="">Select Tour Type</option>
+									<option>Gorilla Trekking</option>
+									<option>Wildlife Safari</option>
+									<option>Cultural Tours</option>
+									<option>Adventure Activities</option>
+									<option>Halal-Friendly Tours</option>
+								</select>
+							</div>
+							<div class="find_item">
+								<div>Duration</div>
+								<select name="duration" id="duration" class="dropdown_item_select find_input">
+									<option value="">Select Duration</option>
+									<option>1-3 Days</option>
+									<option>4-7 Days</option>
+									<option>8+ Days</option>
+								</select>
+							</div>
+							<div class="find_item">
+								<div>Budget</div>
+								<select name="budget" id="budget" class="dropdown_item_select find_input">
+									<option value="">Select Budget</option>
+									<option>Budget</option>
+									<option>Mid-Range</option>
+									<option>Luxury</option>
+								</select>
+							</div>
+							<button class="button find_button">Find</button>
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
 
-            // Modal handling
-            addGoalFab.addEventListener('click', () => {
-                addGoalModal.classList.add('active');
-            });
+	<!-- Tour Results -->
+	<div id="tour-results" class="container" style="margin-top: 40px; margin-bottom: 40px;"></div>
 
-            closeModal.addEventListener('click', () => {
-                addGoalModal.classList.remove('active');
-            });
+	<!-- Top Destinations -->
 
-            importDataBtn.addEventListener('click', () => {
-                importModal.classList.add('active');
-            });
+	<div class="top">
+		<div class="container">
+			<div class="row">
+				<div class="col">
+					<div class="section_title text-center">
+						<h2>Top Uganda Safari Destinations</h2>
+						<p>Explore the Pearl of Africa's finest attractions</p>
+					</div>
+				</div>
+			</div>
+			<div class="row top_content">
 
-            closeImportModal.addEventListener('click', () => {
-                importModal.classList.remove('active');
-            });
+				<div class="col-lg-3 col-md-6 top_col">
 
-            // Data management
-            exportDataBtn.addEventListener('click', exportData);
-            confirmImport.addEventListener('click', importData);
-            clearDataBtn.addEventListener('click', clearAllData);
-            installAppBtn.addEventListener('click', showInstallPrompt);
-            installNowBtn.addEventListener('click', installApp);
-            installLaterBtn.addEventListener('click', hideInstallPrompt);
+					<!-- Top Destination Item -->
+					<div class="top_item">
+						<a href="offers.html">
+							<div class="top_item_image"><img src="images/gorila fit.png" alt="Bwindi Impenetrable National Park for Gorilla Trekking"></div>
+							<div class="top_item_content">
+								<div class="top_item_price"></div>
+								<div class="top_item_text">Bwindi - Gorilla Trekking</div>
+							</div>
+						</a>
+					</div>
+				</div>
 
-            // Close modals when clicking outside
-            document.addEventListener('click', (e) => {
-                if (e.target === addGoalModal) {
-                    addGoalModal.classList.remove('active');
-                }
-                if (e.target === importModal) {
-                    importModal.classList.remove('active');
-                }
-            });
+				<div class="col-lg-3 col-md-6 top_col">
 
-            // Initialize PWA
-            initializePWA();
-        });
+					<!-- Top Destination Item -->
+					<div class="top_item">
+						<a href="offers.html">
+							<div class="top_item_image"><img src="images/machsion falls.png" alt="Murchison Falls National Park Safari"></div>
+							<div class="top_item_content">
+								<div class="top_item_price">    </div>
+								<div class="top_item_text">Murchison Falls Safari</div>
+							</div>
+						</a>
+					</div>
+				</div>
 
-        // PWA Initialization
-        function initializePWA() {
-            // Listen for beforeinstallprompt event
-            window.addEventListener('beforeinstallprompt', (e) => {
-                // Prevent the mini-infobar from appearing on mobile
-                e.preventDefault();
-                // Stash the event so it can be triggered later
-                deferredPrompt = e;
-                
-                // Show install prompt after a short delay if not shown before
-                if (!installPromptShown) {
-                    setTimeout(() => {
-                        showInstallPrompt();
-                    }, 3000);
-                }
-            });
+				<div class="col-lg-3 col-md-6 top_col">
 
-            // Listen for app installed event
-            window.addEventListener('appinstalled', () => {
-                console.log('Mia J Savings was installed');
-                deferredPrompt = null;
-                hideInstallPrompt();
-                showNotification('App installed successfully!', 'success');
-            });
+					<!-- Top Destination Item -->
+					<div class="top_item">
+						<a href="offers.html">
+							<div class="top_item_image"><img src="images/queen eliza.png" alt="Wildlife safari in Queen Elizabeth National Park"></div>
+							<div class="top_item_content">
+								<div class="top_item_price">   </div>
+								<div class="top_item_text">Queen Elizabeth Park</div>
+							</div>
+						</a>
+					</div>
+				</div>
 
-            // Check if app is already installed
-            if (window.matchMedia('(display-mode: standalone)').matches) {
-                console.log('Running in standalone mode');
-            }
-        }
+				<div class="col-lg-3 col-md-6 top_col">
 
-        // Show install prompt
-        function showInstallPrompt() {
-            if (deferredPrompt && !installPromptShown) {
-                installPrompt.classList.add('show');
-                installPromptShown = true;
-                localStorage.setItem(STORAGE_KEYS.INSTALL_PROMPT, 'true');
-            } else if (!deferredPrompt) {
-                showNotification('Installation not available in this browser', 'error');
-            }
-        }
+					<!-- Top Destination Item -->
+					<div class="top_item">
+						<a href="offers.html">
+							<div class="top_item_image"><img src="images/nile.png" alt="Adventure activities in Jinja, the source of the Nile"></div>
+							<div class="top_item_content">
+								<div class="top_item_price">   </div>
+								<div class="top_item_text">Jinja - Adventure Capital</div>
+							</div>
+						</a>	
+					</div>
+				</div>
 
-        // Hide install prompt
-        function hideInstallPrompt() {
-            installPrompt.classList.remove('show');
-        }
+			</div>
+		</div>
+	</div>
 
-        // Install app
-        function installApp() {
-            if (deferredPrompt) {
-                deferredPrompt.prompt();
-                deferredPrompt.userChoice.then((choiceResult) => {
-                    if (choiceResult.outcome === 'accepted') {
-                        console.log('User accepted the install prompt');
-                    } else {
-                        console.log('User dismissed the install prompt');
-                    }
-                    deferredPrompt = null;
-                });
-            }
-            hideInstallPrompt();
-        }
+	<!-- Last -->
 
-        // Add new goal
-        goalForm.addEventListener('submit', function(e) {
+	<div class="last">
+		<!-- Image by https://unsplash.com/@thanni -->
+		<div class="last_background parallax-window" data-parallax="scroll" data-image-src="images/last.webp" data-speed="0.8"></div>
+
+		<div class="container">
+			<div class="row">
+				<div class="last_logo"><img src="images/last_logo.png" alt=""></div>
+				<div class="col-lg-6 last_col">
+					<div class="last_item">
+						<div class="last_item_content">
+							<div class="last_subtitle">gorilla trekking</div>
+							<div class="last_percent">15%</div>
+							<div class="last_title">Early Bird Discount</div>
+							<div class="last_text">Book your Bwindi Gorilla Trekking experience 3 months in advance and save 15%. Witness the majestic mountain gorillas in their natural habitat with our expert guides.</div>
+							<div class="button last_button"><a href="offers.html">See Offer</a></div>
+						</div>
+					</div>
+				</div>
+				<div class="col-lg-6 last_col">
+					<div class="last_item">
+						<div class="last_item_content">
+							<div class="last_subtitle">halal-friendly</div>
+							<div class="last_percent">20%</div>
+							<div class="last_title">Group Tour Discount</div>
+							<div class="last_text">Special discount for Muslim families and groups. Enjoy halal meals, prayer-friendly schedules, and modest accommodations throughout your Uganda safari adventure.</div>
+							<div class="button last_button"><a href="offers.html">See Offer</a></div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Video -->
+
+	<div class="video_section d-flex flex-column align-items-center justify-content-center">
+		<!-- Image by https://unsplash.com/@peecho -->
+		<div class="video_background parallax-window" data-parallax="scroll" data-image-src="images/villa.jpeg" data-speed="0.8"></div>
+		<div class="video_content">
+			<div class="video_title">Experience Uganda's Wildlife</div>
+			<div class="video_subtitle">A journey through the Pearl of Africa with VillaHearts</div>
+			<div class="video_play">
+				<a  class="video" href="videos/villahearts.mp4">
+					<svg version="1.1" id="Layer_1" class="play_button" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+						 width="140px" height="140px" viewBox="0 0 140 140" enable-background="new 0 0 140 140" xml:space="preserve">
+						<g id="Layer_2">
+							<circle class="play_circle" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-miterlimit="10" cx="70.333" cy="69.58" r="68.542"/>
+							<polygon class="play_triangle" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-miterlimit="10" points="61.583,56 61.583,84.417 84.75,70 	"/>
+						</g>
+					</svg>
+				</a>
+			</div>
+		</div>
+	</div>
+
+	<!-- Popular -->
+
+	<div class="popular">
+		<div class="container">
+			<div class="row">
+				<div class="col">
+					<div class="section_title text-center">
+						<h2>Popular Uganda Safari Experiences</h2>
+						<p>Discover our most sought-after tours</p>
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col">
+					<div class="popular_content d-flex flex-md-row flex-column flex-wrap align-items-md-center align-items-start justify-content-md-between justify-content-start">
+						
+						<!-- Popular Item -->
+						<div class="popular_item">
+							<a href="offers.html">
+								<img src="images/kibare.png" alt="Chimpanzee tracking in Kibale Forest">
+						<div class="popular_item_content">
+							<div class="popular_item_price">      </div>
+							<div class="popular_item_title">Kibale Forest</div>
+						</div>
+							</a>	
+						</div>
+
+						<!-- Popular Item -->
+						<div class="popular_item">
+							<a href="offers.html">
+								<img src="images/popular_7.jpg" alt="Relaxing at Lake Bunyonyi">
+						<div class="popular_item_content">
+							<div class="popular_item_price">     </div>
+							<div class="popular_item_title">Lake Bunyonyi</div>
+						</div>
+							</a>	
+						</div>
+
+						<!-- Popular Item -->
+						<div class="popular_item">
+							<a href="offers.html">
+								<img src="images/kampala.png" alt="Cultural city tour of Kampala">
+						<div class="popular_item_content">
+							<div class="popular_item_price">        </div>
+							<div class="popular_item_title">Kampala City</div>
+						</div>
+							</a>	
+						</div>
+
+						<!-- Popular Item -->
+						<div class="popular_item">
+							<a href="offers.html">
+								<img src="images/mtnrenzori.png" alt="Hiking the Rwenzori Mountains">
+						<div class="popular_item_content">
+							<div class="popular_item_price">     </div>
+							<div class="popular_item_title">Rwenzori Mountains</div>
+						</div>
+							</a>
+						</div>
+
+						<!-- Popular Item -->
+						<div class="popular_item">
+							<a href="offers.html">
+								<img src="images/kidepovaley.png" alt="Remote wildlife safari in Kidepo Valley National Park">
+						<div class="popular_item_content">
+							<div class="popular_item_price">              </div>
+							<div class="popular_item_title">Kidepo Valley</div>
+						</div>
+							</a>
+						</div>
+
+						<!-- Popular Item -->
+						<div class="popular_item">
+							<a href="offers.html">
+								<img src="images/lake mburo.png" alt="Walking safari in Lake Mburo National Park">
+						<div class="popular_item_content">
+							<div class="popular_item_price">        </div>
+							<div class="popular_item_title">Lake Mburo</div>
+						</div>
+							</a>
+						</div>
+
+						<!-- Popular Item -->
+						<div class="popular_item">
+							<a href="offers.html">
+								<img src="images/sipi falls.png" alt="Hiking to Sipi Falls">
+						<div class="popular_item_content">
+							<div class="popular_item_price">        </div>
+							<div class="popular_item_title">Sipi Falls</div>
+						</div>
+							</a>	
+						</div>
+
+						<!-- Popular Item -->
+						<div class="popular_item">
+							<a href="offers.html">
+								<img src="images/ssese.png" alt="Relaxing on the Ssese Islands">
+						<div class="popular_item_content">
+							<div class="popular_item_price">        </div>
+							<div class="popular_item_title">Ssese Islands</div>
+						</div>
+							</a>
+						</div>
+
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Special -->
+
+	<div class="special">
+		<div class="container">
+			<div class="row">
+				<div class="col">
+					<div class="section_title text-center">
+						<h2>Featured Safari Packages</h2>
+						<p>Curated experiences for every traveler</p>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="special_content">
+			<div class="special_slider_container">
+				<div class="owl-carousel owl-theme special_slider">
+					
+					<!-- Special Offers Item -->
+					<div class="owl-item">
+						<div class="special_item">
+							<div class="special_item_background"><img src="images/gorilla-trek.png" alt="Close-up of a mountain gorilla in Uganda"></div>
+					<div class="special_item_content text-center">
+						<div class="special_category">Wildlife</div>
+						<div class="special_title"><a href="offers.html">Gorilla Trekking</a></div>
+					</div>
+						</div>
+					</div>
+
+					<!-- Special Offers Item -->
+					<div class="owl-item">
+						<div class="special_item d-flex flex-column align-items-center justify-content-center">
+							<div class="special_item_background"><img src="images/gada.png" alt="Traditional Ugandan dancers performing"></div>
+					<div class="special_item_content text-center">
+						<div class="special_category">Culture</div>
+						<div class="special_title"><a href="offers.html">Cultural Heritage</a></div>
+					</div>
+						</div>
+					</div>
+
+					<!-- Special Offers Item -->
+					<div class="owl-item">
+						<div class="special_item d-flex flex-column align-items-center justify-content-center">
+							<div class="special_item_background"><img src="images/jinja.png" alt="White water rafting on the Nile river in Jinja"></div>
+					<div class="special_item_content text-center">
+						<div class="special_category">Adventure</div>
+						<div class="special_title"><a href="offers.html">Jinja Adventures</a></div>
+					</div>
+						</div>
+					</div>
+
+					<!-- Special Offers Item -->
+					<div class="owl-item">
+						<div class="special_item d-flex flex-column align-items-center justify-content-center">
+							<div class="special_item_background"><img src="images/sunset.png" alt="Lion resting on a rock in a Ugandan safari park"></div>
+					<div class="special_item_content text-center">
+						<div class="special_category">Safari</div>
+						<div class="special_title"><a href="offers.html">Sun Set View</a></div>
+					</div>
+						</div>
+					</div>
+
+					<!-- Special Offers Item -->
+					<div class="owl-item">
+						<div class="special_item d-flex flex-column align-items-center justify-content-center">
+							<div class="special_item_background"><img src="images/special_5.jpg" alt="Family enjoying a halal-friendly meal on safari"></div>
+					<div class="special_item_content text-center">
+						<div class="special_category">Halal-Friendly</div>
+						<div class="special_title"><a href="offers.html">Muslim Travel</a></div>
+					</div>
+						</div>
+					</div>
+
+				</div>
+
+				<div class="special_slider_nav d-flex flex-column align-items-center justify-content-center">
+					<img src="images/special_slider.png" alt="">
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Newsletter -->
+
+	<div class="newsletter">
+		<!-- Image by https://unsplash.com/@garciasaldana_ -->
+		<div class="newsletter_background" style="background-image:url(images/newsletter.jpg)"></div>
+		<div class="container">
+			<div class="row">
+				<div class="col-lg-10 offset-lg-1">
+					<div class="newsletter_content">
+						<div class="newsletter_title text-center">Subscribe to our Newsletter</div>
+						<div id="newsletter_success_message" style="display:none; padding: 15px; margin-bottom: 20px; border: 1px solid #4CAF50; background-color: #DFF2BF; color: #4F8A10; border-radius: 5px; text-align: center;">
+							Thank you for subscribing! You’re now on the VillaHearts list.
+						</div>
+						<div class="newsletter_form_container">
+							<form action="https://api.web3forms.com/submit" method="POST" id="newsletter_form" class="newsletter_form">
+								<input type="hidden" name="access_key" value="77b9ff6b-f834-4203-b28b-f3bce631cac7">
+								<input type="hidden" name="subject" value="New Newsletter Subscription - VillaHearts">
+								<input type="hidden" name="from_name" value="VillaHearts Newsletter">
+								<div class="d-flex flex-md-row flex-column align-content-center justify-content-between">
+									<input type="email" name="email" id="newsletter_input" class="newsletter_input" placeholder="Your E-mail Address" required>
+									<button type="submit" id="newsletter_button" class="newsletter_button">Subscribe</button>
+								</div>
+							</form>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Footer -->
+
+	<footer class="footer">
+		<div class="container">
+			<div class="row">
+
+				<!-- Footer Column -->
+				<div class="col-lg-4 footer_col">
+					<div class="footer_about">
+						<!-- Logo -->
+					<div class="logo_container">
+						<a href="#" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;" style="text-decoration: none; color: inherit; cursor: pointer;">
+							<div class="logo">
+								<div class="logo image"><img src="images/logod.png" width="150" alt="VillaHearts Tours & Travel"></div>
+							</div>
+						</a>
+					</div>
+						<div class="footer_about_text">VillaHearts Tours & Travel is your trusted Muslim-friendly tour guide in Uganda. We specialize in gorilla trekking, wildlife safaris, cultural tours, and halal-friendly travel experiences. Discover the Pearl of Africa with expert guidance and personalized service.</div>
+					</div>
+				</div>
+
+				<!-- Footer Column -->
+				<div class="col-lg-4 footer_col">
+					<div class="footer_latest">
+						<div class="footer_title">Latest News</div>
+						<div class="footer_latest_content">
+
+							<!-- Footer Latest Post -->
+							<div class="footer_latest_item">
+								<div class="footer_latest_image"><img src="images/latest_1.jpg" alt="https://unsplash.com/@peecho"></div>
+								<div class="footer_latest_item_content">
+									<div class="footer_latest_item_title"><a href="news.html">Gorilla Trekking Guide</a></div>
+							<div class="footer_latest_item_date">Nov 10, 2025</div>
+								</div>
+							</div>
+
+							<!-- Footer Latest Post -->
+							<div class="footer_latest_item">
+								<div class="footer_latest_image"><img src="images/latest_2.jpg" alt="https://unsplash.com/@sanfrancisco"></div>
+								<div class="footer_latest_item_content">
+									<div class="footer_latest_item_title"><a href="news.html">Halal Travel in Uganda</a></div>
+							<div class="footer_latest_item_date">Nov 05, 2025</div>
+								</div>
+							</div>
+
+						</div>
+					</div>
+				</div>
+
+				<!-- Footer Column -->
+				<div class="col-lg-4 footer_col">
+					<div class="tags footer_tags">
+						<div class="footer_title">Tags</div>
+						<ul class="tags_content d-flex flex-row flex-wrap align-items-start justify-content-start">
+							<li class="tag"><a href="#">gorilla trekking</a></li>
+						<li class="tag"><a href="#">safari</a></li>
+						<li class="tag"><a href="#">halal-friendly</a></li>
+						<li class="tag"><a href="#">wildlife</a></li>
+						<li class="tag"><a href="#">cultural tours</a></li>
+						<li class="tag"><a href="#">adventure</a></li>
+						<li class="tag"><a href="#">uganda</a></li>
+						<li class="tag"><a href="#">national parks</a></li>
+						<li class="tag"><a href="#">muslim travel</a></li>
+						</ul>
+					</div>
+				</div>
+
+			</div>
+			<div class="row">
+				<div class="col-12">
+					<div class="copyright" style="text-align: center; padding: 20px 0; margin-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);">
+						Copyright &copy;<script>document.write(new Date().getFullYear());</script> All rights reserved | Website made with <i class="fa fa-heart-o" aria-hidden="true"></i> by <a href="https://jiji.ug/shop/harmtech" target="_blank" style="color: #fa9e1b;">HarmTech</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</footer>
+</div>
+
+<script src="js/jquery-3.2.1.min.js"></script>
+<script src="styles/bootstrap4/popper.js"></script>
+<script src="styles/bootstrap4/bootstrap.min.js"></script>
+<script src="plugins/OwlCarousel2-2.2.1/owl.carousel.js"></script>
+<script src="plugins/easing/easing.js"></script>
+<script src="plugins/parallax-js-master/parallax.min.js"></script>
+<script src="plugins/magnific-popup/jquery.magnific-popup.min.js"></script>
+<script src="js/custom.js"></script>
+<script src="js/tours.js"></script>
+<script src="js/filter.js"></script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // --- Newsletter Form Handler ---
+        const newsletterForm = document.getElementById('newsletter_form');
+        const newsletterSuccessMessage = document.getElementById('newsletter_success_message');
+
+        newsletterForm.addEventListener('submit', function (e) {
             e.preventDefault();
-            
-            const goalName = document.getElementById('goalName').value;
-            const targetAmount = parseInt(document.getElementById('targetAmount').value);
-            const deadline = document.getElementById('deadline').value;
-            
-            const newGoal = {
-                id: Date.now().toString(),
-                name: goalName,
-                targetAmount: targetAmount,
-                currentAmount: 0,
-                deadline: deadline || null,
-                createdAt: new Date().toISOString()
-            };
-            
-            savingsGoals.push(newGoal);
-            saveData();
-            renderGoals();
-            updateDashboard();
-            showNotification('Savings goal created successfully!', 'success');
-            
-            // Reset form and close modal
-            goalForm.reset();
-            addGoalModal.classList.remove('active');
-        });
-
-        // Quick save without a goal
-        quickSaveBtn.addEventListener('click', function() {
-            const amount = parseInt(document.getElementById('quickSaveAmount').value);
-            const description = document.getElementById('quickSaveDescription').value || 'Quick Save';
-            
-            if (isNaN(amount) || amount <= 0) {
-                showNotification('Please enter a valid amount', 'error');
-                return;
-            }
-            
-            // Add transaction
-            transactions.unshift({
-                id: Date.now().toString(),
-                goalId: null,
-                goalName: description,
-                amount: amount,
-                type: 'deposit',
-                date: new Date().toISOString()
+            const formData = new FormData(newsletterForm);
+            const object = {};
+            formData.forEach((value, key) => {
+                object[key] = value;
             });
-            
-            saveData();
-            updateDashboard();
-            renderTransactions();
-            updatePeriodSummary();
-            showNotification(`Successfully saved UGX ${formatCurrency(amount)}`, 'success');
-            
-            // Reset form
-            document.getElementById('quickSaveAmount').value = '';
-            document.getElementById('quickSaveDescription').value = '';
-        });
+            const json = JSON.stringify(object);
+            newsletterSuccessMessage.style.display = 'none';
 
-        // Add money to a goal
-        function addMoney(goalId) {
-            const amount = parseInt(prompt('How much would you like to add? (UGX)'));
-            
-            if (isNaN(amount) || amount <= 0) {
-                showNotification('Please enter a valid amount', 'error');
-                return;
-            }
-            
-            const goal = savingsGoals.find(g => g.id === goalId);
-            if (goal) {
-                goal.currentAmount += amount;
-                
-                // Add transaction
-                transactions.unshift({
-                    id: Date.now().toString(),
-                    goalId: goalId,
-                    goalName: goal.name,
-                    amount: amount,
-                    type: 'deposit',
-                    date: new Date().toISOString()
-                });
-                
-                saveData();
-                renderGoals();
-                updateDashboard();
-                renderTransactions();
-                updatePeriodSummary();
-                showNotification(`Successfully added UGX ${formatCurrency(amount)} to ${goal.name}`, 'success');
-            }
-        }
-
-        // Withdraw money from a goal
-        function withdrawMoney(goalId) {
-            const goal = savingsGoals.find(g => g.id === goalId);
-            if (!goal) return;
-            
-            const amount = parseInt(prompt(`How much would you like to withdraw? (Available: UGX ${formatCurrency(goal.currentAmount)})`));
-            
-            if (isNaN(amount) || amount <= 0) {
-                showNotification('Please enter a valid amount', 'error');
-                return;
-            }
-            
-            if (amount > goal.currentAmount) {
-                showNotification('Insufficient funds for this withdrawal', 'error');
-                return;
-            }
-            
-            goal.currentAmount -= amount;
-            
-            // Add transaction
-            transactions.unshift({
-                id: Date.now().toString(),
-                goalId: goalId,
-                goalName: goal.name,
-                amount: amount,
-                type: 'withdrawal',
-                date: new Date().toISOString()
-            });
-            
-            saveData();
-            renderGoals();
-            updateDashboard();
-            renderTransactions();
-            updatePeriodSummary();
-            showNotification(`Successfully withdrew UGX ${formatCurrency(amount)} from ${goal.name}`, 'success');
-        }
-
-        // Delete a goal
-        function deleteGoal(goalId) {
-            if (confirm('Are you sure you want to delete this savings goal? This action cannot be undone.')) {
-                savingsGoals = savingsGoals.filter(g => g.id !== goalId);
-                saveData();
-                renderGoals();
-                updateDashboard();
-                showNotification('Savings goal deleted', 'success');
-            }
-        }
-
-        // Render all goals
-        function renderGoals() {
-            if (savingsGoals.length === 0) {
-                emptyState.style.display = 'block';
-                goalsContainer.innerHTML = '';
-                goalsContainer.appendChild(emptyState);
-                return;
-            }
-            
-            emptyState.style.display = 'none';
-            goalsContainer.innerHTML = '';
-            
-            savingsGoals.forEach(goal => {
-                const progress = (goal.currentAmount / goal.targetAmount) * 100;
-                const progressPercent = Math.min(progress, 100);
-                
-                const goalCard = document.createElement('div');
-                goalCard.className = 'goal-card';
-                goalCard.innerHTML = `
-                    <h3>${goal.name}</h3>
-                    <div class="goal-amount">UGX ${formatCurrency(goal.currentAmount)} / UGX ${formatCurrency(goal.targetAmount)}</div>
-                    <div class="goal-progress">
-                        <div class="progress-container">
-                            <div class="progress-bar" style="width: ${progressPercent}%"></div>
-                        </div>
-                        <div style="text-align: right; font-size: 0.8rem; margin-top: 4px; color: #64748b;">
-                            ${progressPercent.toFixed(1)}% Complete
-                        </div>
-                    </div>
-                    ${goal.deadline ? `<p style="font-size: 0.85rem; color: #64748b;"><i class="far fa-calendar-alt"></i> Deadline: ${new Date(goal.deadline).toLocaleDateString()}</p>` : ''}
-                    <div class="goal-actions">
-                        <button class="btn btn-success" onclick="addMoney('${goal.id}')">
-                            <i class="fas fa-plus"></i> Add
-                        </button>
-                        <button class="btn btn-outline" onclick="withdrawMoney('${goal.id}')">
-                            <i class="fas fa-minus"></i> Withdraw
-                        </button>
-                        <button class="btn btn-danger" onclick="deleteGoal('${goal.id}')">
-                            <i class="fas fa-trash"></i>
-                        </button>
-                    </div>
-                `;
-                
-                goalsContainer.appendChild(goalCard);
-            });
-        }
-
-        // Update dashboard totals
-        function updateDashboard() {
-            const totalSaved = savingsGoals.reduce((sum, goal) => sum + goal.currentAmount, 0);
-            const totalTarget = savingsGoals.reduce((sum, goal) => sum + goal.targetAmount, 0);
-            const overallProgress = totalTarget > 0 ? (totalSaved / totalTarget) * 100 : 0;
-            
-            totalSavingsEl.textContent = formatCurrency(totalSaved);
-            overallProgressEl.style.width = `${overallProgress}%`;
-        }
-
-        // Render transaction history
-        function renderTransactions() {
-            if (transactions.length === 0) {
-                transactionHistoryEl.innerHTML = `
-                    <div class="empty-state" style="padding: 20px;">
-                        <i class="fas fa-receipt"></i>
-                        <h3>No transactions yet</h3>
-                        <p>Your transactions will appear here</p>
-                    </div>
-                `;
-                return;
-            }
-            
-            transactionHistoryEl.innerHTML = '';
-            
-            transactions.forEach(transaction => {
-                const transactionItem = document.createElement('div');
-                transactionItem.className = 'transaction-item';
-                
-                const date = new Date(transaction.date);
-                const formattedDate = date.toLocaleDateString() + ' ' + date.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
-                
-                transactionItem.innerHTML = `
-                    <div style="flex: 1;">
-                        <strong style="display: block; margin-bottom: 4px;">${transaction.goalName}</strong>
-                        <div style="font-size: 0.8rem; color: #64748b;">${formattedDate}</div>
-                    </div>
-                    <div class="transaction-amount ${transaction.type === 'deposit' ? 'positive' : 'negative'}">
-                        ${transaction.type === 'deposit' ? '+' : '-'}UGX ${formatCurrency(transaction.amount)}
-                    </div>
-                `;
-                
-                transactionHistoryEl.appendChild(transactionItem);
-            });
-        }
-
-        // Update period summary
-        function updatePeriodSummary() {
-            const now = new Date();
-            const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-            const weekStart = new Date(today);
-            weekStart.setDate(today.getDate() - today.getDay()); // Start of week (Sunday)
-            
-            const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
-            const yearStart = new Date(now.getFullYear(), 0, 1);
-            
-            let todayTotal = 0;
-            let weekTotal = 0;
-            let monthTotal = 0;
-            let yearTotal = 0;
-            
-            transactions.forEach(transaction => {
-                if (transaction.type === 'deposit') {
-                    const transactionDate = new Date(transaction.date);
-                    
-                    if (transactionDate >= today) {
-                        todayTotal += transaction.amount;
-                    }
-                    
-                    if (transactionDate >= weekStart) {
-                        weekTotal += transaction.amount;
-                    }
-                    
-                    if (transactionDate >= monthStart) {
-                        monthTotal += transaction.amount;
-                    }
-                    
-                    if (transactionDate >= yearStart) {
-                        yearTotal += transaction.amount;
-                    }
+            fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: json
+            })
+            .then(async (response) => {
+                let jsonResponse = await response.json();
+                if (response.status == 200) {
+                    newsletterSuccessMessage.style.display = 'block';
+                    newsletterForm.reset();
+                } else {
+                    console.log(response);
+                    alert('Something went wrong. Please try again.');
                 }
+            })
+            .catch(error => {
+                console.log(error);
+                alert('Something went wrong. Please try again.');
             });
-            
-            // Only show period cards if there's data
-            if (todayTotal === 0 && weekTotal === 0 && monthTotal === 0 && yearTotal === 0) {
-                periodSummaryEl.innerHTML = `
-                    <div class="empty-state" style="padding: 20px; grid-column: 1 / -1;">
-                        <i class="fas fa-chart-bar"></i>
-                        <h3>No savings data yet</h3>
-                        <p>Start saving to see your progress here</p>
-                    </div>
-                `;
-                return;
-            }
-            
-            periodSummaryEl.innerHTML = `
-                <div class="period-card">
-                    <h4>Today</h4>
-                    <div class="period-amount">UGX ${formatCurrency(todayTotal)}</div>
-                </div>
-                <div class="period-card">
-                    <h4>This Week</h4>
-                    <div class="period-amount">UGX ${formatCurrency(weekTotal)}</div>
-                </div>
-                <div class="period-card">
-                    <h4>This Month</h4>
-                    <div class="period-amount">UGX ${formatCurrency(monthTotal)}</div>
-                </div>
-                <div class="period-card">
-                    <h4>This Year</h4>
-                    <div class="period-amount">UGX ${formatCurrency(yearTotal)}</div>
-                </div>
-            `;
-        }
+        });
+    });
+</script>
 
-        // Export data with better formatting
-        function exportData() {
-            const data = {
-                exportDate: new Date().toISOString(),
-                appVersion: "1.0",
-                totalGoals: savingsGoals.length,
-                totalTransactions: transactions.length,
-                totalSavings: savingsGoals.reduce((sum, goal) => sum + goal.currentAmount, 0),
-                goals: savingsGoals,
-                transactions: transactions.sort((a, b) => new Date(b.date) - new Date(a.date)) // Sort by date descending
-            };
-            
-            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(data, null, 2));
-            const downloadAnchorNode = document.createElement('a');
-            downloadAnchorNode.setAttribute("href", dataStr);
-            downloadAnchorNode.setAttribute("download", `miaj-savings-${new Date().toISOString().split('T')[0]}.json`);
-            document.body.appendChild(downloadAnchorNode);
-            downloadAnchorNode.click();
-            downloadAnchorNode.remove();
-            
-            showNotification('Data exported successfully!', 'success');
-        }
+<!-- Floating WhatsApp Button -->
+<a href="https://wa.me/256762819603?text=Hello%20VillaHearts%20Tours%20%26%20Travel!%20I'm%20interested%20in%20learning%20more%20about%20your%20Uganda%20safari%20packages%20and%20halal-friendly%20tours." class="whatsapp-float" target="_blank" rel="noopener noreferrer">
+	<i class="fa fa-whatsapp whatsapp-icon"></i>
+</a>
 
-        // Import data
-        function importData() {
-            const file = importFile.files[0];
-            if (!file) {
-                showNotification('Please select a file to import', 'error');
-                return;
-            }
-            
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                try {
-                    const importedData = JSON.parse(e.target.result);
-                    
-                    // Validate the imported data structure
-                    if (!importedData.goals || !importedData.transactions) {
-                        throw new Error('Invalid file format');
-                    }
-                    
-                    if (confirm('This will replace all your current data. Are you sure?')) {
-                        savingsGoals = importedData.goals;
-                        transactions = importedData.transactions;
-                        saveData();
-                        renderGoals();
-                        updateDashboard();
-                        renderTransactions();
-                        updatePeriodSummary();
-                        importModal.classList.remove('active');
-                        showNotification('Data imported successfully!', 'success');
-                    }
-                } catch (error) {
-                    showNotification('Error importing file. Please check the file format.', 'error');
-                    console.error('Import error:', error);
-                }
-            };
-            reader.readAsText(file);
-        }
+<style>
+/* Pulse animation keyframes */
+@keyframes pulse-ring {
+	0% {
+		transform: scale(0.8);
+		opacity: 1;
+	}
+	50% {
+		transform: scale(1.2);
+		opacity: 0.7;
+	}
+	100% {
+		transform: scale(0.8);
+		opacity: 1;
+	}
+}
 
-        // Clear all data
-        function clearAllData() {
-            if (confirm('Are you sure you want to clear all data? This action cannot be undone.')) {
-                savingsGoals = [];
-                transactions = [];
-                saveData();
-                renderGoals();
-                updateDashboard();
-                renderTransactions();
-                updatePeriodSummary();
-                showNotification('All data cleared', 'success');
-            }
-        }
+@keyframes pulse-icon {
+	0%, 100% {
+		transform: scale(1);
+	}
+	50% {
+		transform: scale(1.1);
+	}
+}
 
-        // Show notification
-        function showNotification(message, type = 'success') {
-            notificationEl.textContent = message;
-            notificationEl.className = `notification ${type === 'error' ? 'error' : ''}`;
-            notificationEl.classList.add('show');
-            
-            setTimeout(() => {
-                notificationEl.classList.remove('show');
-            }, 3000);
-        }
+.whatsapp-float {
+	position: fixed;
+	width: 60px;
+	height: 60px;
+	bottom: 30px;
+	right: 30px;
+	background-color: #25d366;
+	color: #FFF;
+	border-radius: 50px;
+	text-align: center;
+	font-size: 30px;
+	box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+	z-index: 9999;
+	transition: all 0.3s ease;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	text-decoration: none;
+	animation: pulse-ring 2s ease-in-out infinite;
+}
 
-        // Save data to localStorage
-        function saveData() {
-            localStorage.setItem(STORAGE_KEYS.GOALS, JSON.stringify(savingsGoals));
-            localStorage.setItem(STORAGE_KEYS.TRANSACTIONS, JSON.stringify(transactions));
-        }
-    </script>
+.whatsapp-float::before {
+	content: '';
+	position: absolute;
+	width: 100%;
+	height: 100%;
+	border-radius: 50%;
+	background-color: rgba(37, 211, 102, 0.3);
+	animation: pulse-ring 2s ease-in-out infinite;
+	z-index: -1;
+}
+
+.whatsapp-float:hover {
+	background-color: #128c7e;
+	transform: scale(1.15);
+	box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+	color: #FFF;
+	text-decoration: none;
+	animation: none;
+}
+
+.whatsapp-float:hover::before {
+	animation: none;
+}
+
+.whatsapp-icon {
+	margin-top: 0;
+	line-height: 60px;
+	animation: pulse-icon 2s ease-in-out infinite;
+}
+
+.whatsapp-float:hover .whatsapp-icon {
+	animation: none;
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 768px) {
+	.whatsapp-float {
+		width: 50px;
+		height: 50px;
+		bottom: 20px;
+		right: 20px;
+		font-size: 25px;
+	}
+	
+	.whatsapp-icon {
+		line-height: 50px;
+	}
+}
+
+@media screen and (max-width: 480px) {
+	.whatsapp-float {
+		width: 45px;
+		height: 45px;
+		bottom: 15px;
+		right: 15px;
+		font-size: 22px;
+	}
+	
+	.whatsapp-icon {
+		line-height: 45px;
+	}
+}
+</style>
 </body>
 </html>

@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://villahearts.netlify.app/index.html</loc>
+    <priority>1.00</priority>
+  </url>
+  <url>
+    <loc>https://villahearts.netlify.app/about.html</loc>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://villahearts.netlify.app/offers.html</loc>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://villahearts.netlify.app/news.html</loc>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://villahearts.netlify.app/contact.html</loc>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://villahearts.netlify.app/booking.html</loc>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://villahearts.netlify.app/faq.html</loc>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://villahearts.netlify.app/gallery.html</loc>
+    <priority>0.80</priority>
+    <image:image>
+      <image:loc>https://villahearts.netlify.app/images/gorila%20fit.png</image:loc>
+      <image:title>A majestic mountain gorilla in Bwindi Impenetrable National Park, Uganda</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://villahearts.netlify.app/images/villa.png</image:loc>
+      <image:title>A close-up encounter with a silverback gorilla during a trek in Uganda</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://villahearts.netlify.app/images/IMG-20251129-WA0018.jpg</image:loc>
+      <image:title>The dense and misty landscape of Bwindi Impenetrable Forest, home to mountain gorillas</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://villahearts.netlify.app/images/machsion%20falls.png</image:loc>
+      <image:title>The powerful Murchison Falls on the Nile River in Uganda</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://villahearts.netlify.app/images/IMG-20251129-WA0020.jpg</image:loc>
+      <image:title>Tree-climbing lions resting in a tree in the Ishasha sector of Queen Elizabeth National Park</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://villahearts.netlify.app/images/IMG-20251129-WA0029.jpg</image:loc>
+      <image:title>Tourists on a game drive spotting wildlife in a Ugandan national park</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://villahearts.netlify.app/images/popular_2.jpg</image:loc>
+      <image:title>Scenic view of the beautiful Lake Bunyonyi with its 29 islands</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://villahearts.netlify.app/images/Rwenzori.jpg</image:loc>
+      <image:title>The snow-capped peaks of the Rwenzori Mountains, also known as the Mountains of the Moon</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://villahearts.netlify.app/images/IMG-20251129-WA0022.jpg</image:loc>
+      <image:title>The stunning Sipi Falls in Eastern Uganda, a popular hiking destination</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://villahearts.netlify.app/images/villa33.png</image:loc>
+      <image:title>A boat trip on the Source of the Nile in Jinja, Uganda</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://villahearts.netlify.app/images/special_3.jpg</image:loc>
+      <image:title>Adventurous white water rafting on the rapids of the Nile River</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://villahearts.netlify.app/images/popular_8.jpg</image:loc>
+      <image:title>Relaxing on the sandy beaches of the Ssese Islands in Lake Victoria</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://villahearts.netlify.app/images/popular_3.jpg</image:loc>
+      <image:title>A vibrant street scene in Kampala, the capital city of Uganda</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://villahearts.netlify.app/images/special_2.jpg</image:loc>
+      <image:title>Experiencing traditional Ugandan culture and dance in a local village</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://villahearts.netlify.app/images/about.jpg</image:loc>
+      <image:title>Interacting with the friendly local community during a cultural tour in Uganda</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://villahearts.netlify.app/images/popular_5_villa.jpg</image:loc>
+      <image:title>Happy travelers enjoying the view from the top of the National Mosque tower in Kampala</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://villahearts.netlify.app/images/IMG-20251129-WA0015.jpg</image:loc>
+      <image:title>A group of smiling travelers creating unforgettable memories on a VillaHearts safari</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://villahearts.netlify.app/testimonials.html</loc>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://villahearts.netlify.app/tours.html</loc>
+    <priority>0.80</priority>
+  </url>
+</urlset>
